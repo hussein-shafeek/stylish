@@ -116,6 +116,12 @@ abstract class AppLocalizations {
   /// **'Next'**
   String get next;
 
+  /// No description provided for @prev.
+  ///
+  /// In en, this message translates to:
+  /// **'Prev'**
+  String get prev;
+
   /// No description provided for @getStarted.
   ///
   /// In en, this message translates to:

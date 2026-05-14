@@ -18,6 +18,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get next => 'Next';
 
   @override
+  String get prev => 'Prev';
+
+  @override
   String get getStarted => 'Get Started';
 
   @override

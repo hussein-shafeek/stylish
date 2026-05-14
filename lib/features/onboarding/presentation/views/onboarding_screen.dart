@@ -95,8 +95,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         body: SafeArea(
           child: Column(
             children: [
-              // ── Skip Button ──────────────────────────────
-              _buildSkipButton(),
+              // ── Top Section ──────────────────────────────
+              _buildTopSection(),
 
               // ── Page View ────────────────────────────────
               Expanded(
@@ -119,27 +119,50 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  Widget _buildSkipButton() {
+  Widget _buildTopSection() {
     return BlocBuilder<OnboardingCubit, OnboardingState>(
       builder: (context, state) {
         return Padding(
-          padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
-          child: Align(
-            alignment: Alignment.centerRight,
-            child: AnimatedOpacity(
-              opacity: state.currentPage < 2 ? 1.0 : 0.0,
-              duration: const Duration(milliseconds: 300),
-              child: TextButton(
-                onPressed:
-                    state.currentPage < 2 ? _navigateToNextScreen : null,
-                child: Text(
-                  AppLocalizations.of(context)!.skip,
-                  style: AppTextStyles.semiBold16.copyWith(
-                    color: AppColors.textGrey,
+          padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 10.h),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              // ── Page Indicator ───────────────────────
+              RichText(
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      text: '${state.currentPage + 1}',
+                      style: AppTextStyles.bold18.copyWith(
+                        color: AppColors.onSurface,
+                      ),
+                    ),
+                    TextSpan(
+                      text: '/${_pages.length}',
+                      style: AppTextStyles.semiBold18.copyWith(
+                        color: AppColors.textGrey,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // ── Skip Button ──────────────────────────
+              AnimatedOpacity(
+                opacity: state.currentPage < 2 ? 1.0 : 0.0,
+                duration: const Duration(milliseconds: 300),
+                child: TextButton(
+                  onPressed:
+                      state.currentPage < 2 ? _navigateToNextScreen : null,
+                  child: Text(
+                    AppLocalizations.of(context)!.skip,
+                    style: AppTextStyles.semiBold18.copyWith(
+                      color: AppColors.onSurface,
+                    ),
                   ),
                 ),
               ),
-            ),
+            ],
           ),
         );
       },
@@ -151,8 +174,31 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       builder: (context, state) {
         return Padding(
           padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 30.h),
-          child: Column(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
+              // ── Prev Button ──────────────────────────
+              TextButton(
+                onPressed: state.currentPage > 0
+                    ? () {
+                        _pageController.previousPage(
+                          duration: const Duration(milliseconds: 400),
+                          curve: Curves.easeInOut,
+                        );
+                      }
+                    : null,
+                child: AnimatedOpacity(
+                  opacity: state.currentPage > 0 ? 1.0 : 0.0,
+                  duration: const Duration(milliseconds: 300),
+                  child: Text(
+                    AppLocalizations.of(context)!.prev,
+                    style: AppTextStyles.semiBold18.copyWith(
+                      color: AppColors.textGrey,
+                    ),
+                  ),
+                ),
+              ),
+
               // ── Dots Indicator ─────────────────────────
               SmoothPageIndicator(
                 controller: _pageController,
@@ -162,36 +208,23 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   dotWidth: 8.w,
                   expansionFactor: 3,
                   spacing: 6.w,
-                  activeDotColor: AppColors.primary,
-                  dotColor: AppColors.primary.withValues(alpha: 0.2),
+                  activeDotColor: AppColors.onSurface,
+                  dotColor: AppColors.textGrey.withValues(alpha: 0.3),
                 ),
               ),
-              SizedBox(height: 32.h),
 
-              // ── Action Button ──────────────────────────
-              SizedBox(
-                width: double.infinity,
-                height: 55.h,
-                child: ElevatedButton(
-                  onPressed: _onNextPressed,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: AppColors.surface,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.r),
-                    ),
-                  ),
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 300),
-                    child: Text(
-                      state.currentPage == 2
-                          ? AppLocalizations.of(context)!.getStarted
-                          : AppLocalizations.of(context)!.next,
-                      key: ValueKey<int>(state.currentPage),
-                      style: AppTextStyles.semiBold18.copyWith(
-                        color: AppColors.surface,
-                      ),
+              // ── Next/Get Started Button ────────────────
+              TextButton(
+                onPressed: _onNextPressed,
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 300),
+                  child: Text(
+                    state.currentPage == 2
+                        ? AppLocalizations.of(context)!.getStarted
+                        : AppLocalizations.of(context)!.next,
+                    key: ValueKey<int>(state.currentPage),
+                    style: AppTextStyles.semiBold18.copyWith(
+                      color: AppColors.primary,
                     ),
                   ),
                 ),

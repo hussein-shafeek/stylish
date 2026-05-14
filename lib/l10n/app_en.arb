@@ -3,6 +3,7 @@
   "appName": "Stylish",
   "skip": "Skip",
   "next": "Next",
+  "prev": "Prev",
   "getStarted": "Get Started",
   "onboardingTitle1": "Choose Products",
   "onboardingTitle2": "Make Payment",
