@@ -39,7 +39,7 @@ abstract class AppColors {
 
   static const Color mediumGray2 = Color(0xFF808488);
 
-  static const Color textGrey = Color(0xFFA7A7A7);
+  static const Color textGrey = Color(0xFFA0A0A1);
 
   static const Color scrollbarGrey = Color(0xFFE9E9E9);
 
