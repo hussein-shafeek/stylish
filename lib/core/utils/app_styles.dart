@@ -1,156 +1,292 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:stylish/core/utils/app_colors.dart';
 
-/// Typography system for the Stylish app.
-/// Uses Google Fonts (Poppins) with ScreenUtil for responsiveness.
-abstract class AppStyles {
-  // ─── Regular (w400) ────────────────────────────────────────
-  static TextStyle regular10 = GoogleFonts.poppins(
-    fontSize: 10.sp,
-    fontWeight: FontWeight.w400,
-    color: AppColors.textSecondary,
+abstract class AppTextStyles {
+  // from: Get Started
+  static TextStyle bold36 = GoogleFonts.montserrat(
+    fontSize: 36.sp,
+    fontWeight: FontWeight.w700,
+    height: 1.19.h,
   );
 
-  static TextStyle regular12 = GoogleFonts.poppins(
-    fontSize: 12.sp,
-    fontWeight: FontWeight.w400,
-    color: AppColors.textSecondary,
-  );
-
-  static TextStyle regular13 = GoogleFonts.poppins(
-    fontSize: 13.sp,
-    fontWeight: FontWeight.w400,
-    color: AppColors.textSecondary,
-  );
-
-  static TextStyle regular14 = GoogleFonts.poppins(
-    fontSize: 14.sp,
-    fontWeight: FontWeight.w400,
-    color: AppColors.textSecondary,
-  );
-
-  static TextStyle regular16 = GoogleFonts.poppins(
-    fontSize: 16.sp,
-    fontWeight: FontWeight.w400,
-    color: AppColors.textPrimary,
-  );
-
-  static TextStyle regular18 = GoogleFonts.poppins(
-    fontSize: 18.sp,
-    fontWeight: FontWeight.w400,
-    color: AppColors.textPrimary,
-  );
-
-  // ─── Medium (w500) ─────────────────────────────────────────
-  static TextStyle medium12 = GoogleFonts.poppins(
-    fontSize: 12.sp,
-    fontWeight: FontWeight.w500,
-    color: AppColors.textPrimary,
-  );
-
-  static TextStyle medium14 = GoogleFonts.poppins(
-    fontSize: 14.sp,
-    fontWeight: FontWeight.w500,
-    color: AppColors.textPrimary,
-  );
-
-  static TextStyle medium16 = GoogleFonts.poppins(
-    fontSize: 16.sp,
-    fontWeight: FontWeight.w500,
-    color: AppColors.textPrimary,
-  );
-
-  static TextStyle medium18 = GoogleFonts.poppins(
-    fontSize: 18.sp,
-    fontWeight: FontWeight.w500,
-    color: AppColors.textPrimary,
-  );
-
-  static TextStyle medium20 = GoogleFonts.poppins(
-    fontSize: 20.sp,
-    fontWeight: FontWeight.w500,
-    color: AppColors.textPrimary,
-  );
-
-  // ─── SemiBold (w600) ───────────────────────────────────────
-  static TextStyle semiBold14 = GoogleFonts.poppins(
-    fontSize: 14.sp,
-    fontWeight: FontWeight.w600,
-    color: AppColors.textPrimary,
-  );
-
-  static TextStyle semiBold16 = GoogleFonts.poppins(
-    fontSize: 16.sp,
-    fontWeight: FontWeight.w600,
-    color: AppColors.textPrimary,
-  );
-
-  static TextStyle semiBold18 = GoogleFonts.poppins(
-    fontSize: 18.sp,
-    fontWeight: FontWeight.w600,
-    color: AppColors.textPrimary,
-  );
-
-  static TextStyle semiBold20 = GoogleFonts.poppins(
-    fontSize: 20.sp,
-    fontWeight: FontWeight.w600,
-    color: AppColors.textPrimary,
-  );
-
-  static TextStyle semiBold24 = GoogleFonts.poppins(
+  // from: Splash screen
+  static TextStyle extraBold24 = GoogleFonts.montserrat(
     fontSize: 24.sp,
+    fontWeight: FontWeight.w800,
+    height: 1.22.h,
+  );
+
+  // from: Get Started
+  static TextStyle bold23 = GoogleFonts.montserrat(
+    fontSize: 23.sp,
     fontWeight: FontWeight.w600,
-    color: AppColors.textPrimary,
+    height: 1.22.h,
   );
 
-  // ─── Bold (w700) ───────────────────────────────────────────
-  static TextStyle bold14 = GoogleFonts.poppins(
-    fontSize: 14.sp,
-    fontWeight: FontWeight.w700,
-    color: AppColors.textPrimary,
-  );
-
-  static TextStyle bold16 = GoogleFonts.poppins(
-    fontSize: 16.sp,
-    fontWeight: FontWeight.w700,
-    color: AppColors.textPrimary,
-  );
-
-  static TextStyle bold18 = GoogleFonts.poppins(
-    fontSize: 18.sp,
-    fontWeight: FontWeight.w700,
-    color: AppColors.textPrimary,
-  );
-
-  static TextStyle bold20 = GoogleFonts.poppins(
-    fontSize: 20.sp,
-    fontWeight: FontWeight.w700,
-    color: AppColors.textPrimary,
-  );
-
-  static TextStyle bold22 = GoogleFonts.poppins(
+  // from: Sucessfully
+  static TextStyle bold22 = GoogleFonts.montserrat(
     fontSize: 22.sp,
     fontWeight: FontWeight.w700,
-    color: AppColors.textPrimary,
+    height: 1.00.h,
   );
 
-  static TextStyle bold24 = GoogleFonts.poppins(
-    fontSize: 24.sp,
-    fontWeight: FontWeight.w700,
-    color: AppColors.textPrimary,
+  // from: Sucessfully
+  static TextStyle bold21 = GoogleFonts.poppins(
+    fontSize: 21.sp,
+    fontWeight: FontWeight.w600,
+    height: 0.76.h,
   );
 
-  static TextStyle bold28 = GoogleFonts.poppins(
-    fontSize: 28.sp,
-    fontWeight: FontWeight.w700,
-    color: AppColors.textPrimary,
+  // from: Home page
+  static TextStyle semiBold20 = GoogleFonts.montserrat(
+    fontSize: 20.sp,
+    fontWeight: FontWeight.w500,
+    height: 1.10.h,
   );
 
-  static TextStyle bold32 = GoogleFonts.poppins(
-    fontSize: 32.sp,
+  // from: Home page
+  static TextStyle bold18 = GoogleFonts.montserrat(
+    fontSize: 18.sp,
+    fontWeight: FontWeight.w600,
+    height: 1.22.h,
+  );
+
+  // from: Splash screen
+  static TextStyle bold18_2 = GoogleFonts.libreCaslonText(
+    fontSize: 18.sp,
+    fontWeight: FontWeight.w600,
+    height: 1.22.h,
+  );
+
+  // from: Home page
+  static TextStyle extraBold18 = GoogleFonts.libreCaslonText(
+    fontSize: 18.sp,
     fontWeight: FontWeight.w700,
-    color: AppColors.textPrimary,
+    height: 1.22.h,
+  );
+
+  // from: Sucessfully
+  static TextStyle semiBold18 = GoogleFonts.montserrat(
+    fontSize: 18.sp,
+    fontWeight: FontWeight.w500,
+    height: 1.50.h,
+  );
+
+  // from: Checkout
+  static TextStyle semiBold17 = GoogleFonts.montserrat(
+    fontSize: 17.sp,
+    fontWeight: FontWeight.w500,
+    height: 1.22.h,
+  );
+
+  // from: Home page
+  static TextStyle semiBold16 = GoogleFonts.montserrat(
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w500,
+    height: 1.25.h,
+  );
+
+  // from: Sucessfully
+  static TextStyle bold16 = GoogleFonts.montserrat(
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w600,
+    height: 1.22.h,
+  );
+
+  // from: Profile
+  static TextStyle bold16_2 = GoogleFonts.montserrat(
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w600,
+    height: 0.88.h,
+  );
+
+  // from: Checkout
+  static TextStyle regular16 = GoogleFonts.montserrat(
+    fontSize: 16.sp,
+    fontWeight: FontWeight.w400,
+    height: 1.22.h,
+  );
+
+  // from: Get Started
+  static TextStyle w100_15 = GoogleFonts.montserrat(
+    fontSize: 15.sp,
+    fontWeight: FontWeight.w100,
+    height: 1.17.h,
+  );
+
+  // from: Sucessfully
+  static TextStyle semiBold15 = GoogleFonts.montserrat(
+    fontSize: 15.sp,
+    fontWeight: FontWeight.w500,
+    height: 1.93.h,
+  );
+
+  // from: Get Started
+  static TextStyle semiBold15_2 = GoogleFonts.poppins(
+    fontSize: 15.sp,
+    fontWeight: FontWeight.w500,
+    height: 1.33.h,
+  );
+
+  // from: Profile
+  static TextStyle bold15 = GoogleFonts.plusJakartaSans(
+    fontSize: 15.sp,
+    fontWeight: FontWeight.w600,
+    height: 1.60.h,
+  );
+
+  // from: Get Started
+  static TextStyle regular14 = GoogleFonts.montserrat(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w400,
+    height: 1.54.h,
+  );
+
+  // from: Shop page
+  static TextStyle bold14 = GoogleFonts.montserrat(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w600,
+    height: 1.14.h,
+  );
+
+  // from: Profile
+  static TextStyle bold14_2 = GoogleFonts.montserrat(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w600,
+    height: 1.22.h,
+  );
+
+  // from: Shop page
+  static TextStyle semiBold14 = GoogleFonts.montserrat(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w500,
+    height: 1.14.h,
+  );
+
+  // from: Home page
+  static TextStyle regular14_2 = GoogleFonts.montserrat(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w400,
+    height: 1.43.h,
+  );
+
+  // from: Splash screen
+  static TextStyle regular14_3 = GoogleFonts.montserrat(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w600,
+    height: 1.71.h,
+  );
+
+  // from: Checkout
+  static TextStyle regular14_4 = GoogleFonts.montserrat(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w400,
+    height: 1.22.h,
+  );
+
+  // from: Sign Up
+  static TextStyle regular14_5 = GoogleFonts.poppins(
+    fontSize: 14.sp,
+    fontWeight: FontWeight.w400,
+    height: 1.50.h,
+  );
+
+  // from: Profile
+  static TextStyle semiBold13 = GoogleFonts.montserrat(
+    fontSize: 13.sp,
+    fontWeight: FontWeight.w600,
+    height: 1.69.h,
+  );
+
+  // from: Checkout
+  static TextStyle regular13 = GoogleFonts.montserrat(
+    fontSize: 13.sp,
+    fontWeight: FontWeight.w400,
+    height: 1.22.h,
+  );
+
+  // from: Home page
+  static TextStyle semiBold12 = GoogleFonts.montserrat(
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w500,
+    height: 1.33.h,
+  );
+
+  // from: Profile
+  static TextStyle semiBold12_2 = GoogleFonts.plusJakartaSans(
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w500,
+    height: 1.26.h,
+  );
+
+  // from: Home page
+  static TextStyle regular12 = GoogleFonts.montserrat(
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w400,
+    height: 1.33.h,
+  );
+
+  // from: Home page
+  static TextStyle w300_12 = GoogleFonts.montserrat(
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w300,
+    height: 1.33.h,
+  );
+
+  // from: Profile
+  static TextStyle regular12_2 = GoogleFonts.montserrat(
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w400,
+    height: 1.22.h,
+  );
+
+  // from: Shop page
+  static TextStyle bold12 = GoogleFonts.montserrat(
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w600,
+    height: 1.33.h,
+  );
+
+  // from: Home page
+  static TextStyle semiBold12_3 = GoogleFonts.roboto(
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w500,
+    height: 1.33.h,
+  );
+
+  // from: Home page
+  static TextStyle regular12_3 = GoogleFonts.roboto(
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w400,
+    height: 1.33.h,
+  );
+
+  // from: Sign Up
+  static TextStyle semiBold12_4 = GoogleFonts.montserrat(
+    fontSize: 12.sp,
+    fontWeight: FontWeight.w500,
+    height: 1.22.h,
+  );
+
+  // from: Home page
+  static TextStyle regular10 = GoogleFonts.montserrat(
+    fontSize: 10.sp,
+    fontWeight: FontWeight.w400,
+    height: 1.60.h,
+  );
+
+  // from: Shop page
+  static TextStyle semiBold10 = GoogleFonts.montserrat(
+    fontSize: 10.sp,
+    fontWeight: FontWeight.w500,
+    height: 2.20.h,
+  );
+
+  // from: Checkout
+  static TextStyle semiBold8 = GoogleFonts.montserrat(
+    fontSize: 8.sp,
+    fontWeight: FontWeight.w500,
+    height: 2.75.h,
   );
 }

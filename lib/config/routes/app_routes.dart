@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:stylish/config/routes/routes.dart';
 import 'package:stylish/core/animations/page_fade_transition.dart';
-import 'package:stylish/features/splash/presentation/views/splash_screen.dart';
 import 'package:stylish/features/onboarding/presentation/views/onboarding_screen.dart';
 
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(
@@ -11,7 +10,7 @@ final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(
 
 final GoRouter router = GoRouter(
   navigatorKey: rootNavigatorKey,
-  initialLocation: Routes.splashView,
+  initialLocation: Routes.onboardingView,
   errorBuilder: (context, state) {
     return Scaffold(
       body: Center(
@@ -23,16 +22,6 @@ final GoRouter router = GoRouter(
     );
   },
   routes: [
-    GoRoute(
-      path: Routes.splashView,
-      name: 'splash',
-      pageBuilder: (context, state) {
-        return PageFadeTransitionRouter(
-          key: state.pageKey,
-          child: const SplashScreen(),
-        );
-      },
-    ),
     GoRoute(
       path: Routes.onboardingView,
       name: 'onboarding',

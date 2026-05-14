@@ -91,7 +91,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     return BlocProvider.value(
       value: _cubit,
       child: Scaffold(
-        backgroundColor: AppColors.white,
+        backgroundColor: AppColors.surface,
         body: SafeArea(
           child: Column(
             children: [
@@ -134,8 +134,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     state.currentPage < 2 ? _navigateToNextScreen : null,
                 child: Text(
                   AppLocalizations.of(context)!.skip,
-                  style: AppStyles.medium16.copyWith(
-                    color: AppColors.textSecondary,
+                  style: AppTextStyles.semiBold16.copyWith(
+                    color: AppColors.textGrey,
                   ),
                 ),
               ),
@@ -162,8 +162,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   dotWidth: 8.w,
                   expansionFactor: 3,
                   spacing: 6.w,
-                  activeDotColor: AppColors.dotActive,
-                  dotColor: AppColors.dotInactive,
+                  activeDotColor: AppColors.primary,
+                  dotColor: AppColors.primary.withValues(alpha: 0.2),
                 ),
               ),
               SizedBox(height: 32.h),
@@ -176,7 +176,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   onPressed: _onNextPressed,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
-                    foregroundColor: AppColors.white,
+                    foregroundColor: AppColors.surface,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10.r),
@@ -189,8 +189,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ? AppLocalizations.of(context)!.getStarted
                           : AppLocalizations.of(context)!.next,
                       key: ValueKey<int>(state.currentPage),
-                      style: AppStyles.semiBold18.copyWith(
-                        color: AppColors.white,
+                      style: AppTextStyles.semiBold18.copyWith(
+                        color: AppColors.surface,
                       ),
                     ),
                   ),
@@ -240,8 +240,8 @@ class _OnboardingPage extends StatelessWidget {
               children: [
                 Text(
                   model.title,
-                  style: AppStyles.bold24.copyWith(
-                    color: AppColors.textPrimary,
+                  style: AppTextStyles.extraBold24.copyWith(
+                    color: AppColors.onSurface,
                   ),
                   textAlign: TextAlign.center,
                 ),
@@ -250,8 +250,8 @@ class _OnboardingPage extends StatelessWidget {
                 // ── Description ──────────────────────────────
                 Text(
                   model.description,
-                  style: AppStyles.regular14.copyWith(
-                    color: AppColors.textSecondary,
+                  style: AppTextStyles.regular14.copyWith(
+                    color: AppColors.textGrey,
                     height: 1.6,
                   ),
                   textAlign: TextAlign.center,

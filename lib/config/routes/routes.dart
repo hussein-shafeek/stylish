@@ -2,8 +2,7 @@
 class Routes {
   Routes._();
 
-  static const String splashView = '/';
-  static const String onboardingView = '/onboarding';
+  static const String onboardingView = '/';
 
   // TODO: Uncomment routes as features are implemented
   // static const String loginView = '/login';

@@ -1,41 +1,50 @@
 import 'package:flutter/material.dart';
 
-class AppColors {
-  AppColors._();
-
-  // ─── Brand Colors ───────────────────────────────────────────
+abstract class AppColors {
   static const Color primary = Color(0xFFF83758);
-  static const Color primaryLight = Color(0xFFFD6E87);
-  static const Color primaryDark = Color(0xFFEB3030);
-  static final Color primaryWithOpacity10 = primary.withValues(alpha: 0.10);
-  static final Color primaryWithOpacity15 = primary.withValues(alpha: 0.15);
-  static final Color primaryWithOpacity20 = primary.withValues(alpha: 0.20);
 
-  // ─── Neutral Colors ────────────────────────────────────────
-  static const Color white = Color(0xFFFFFFFF);
-  static const Color black = Color(0xFF000000);
+  static const Color secondary = Color(0xFF4392F9);
+
+  static const Color background = Color(0xFFFDFDFD);
+
+  static const Color surface = Color(0xFFFFFFFF);
+
+  static const Color error = Color(0xFFEB3030);
+
+  static const Color onPrimary = Color(0xFFFFFFFF);
+
+  static const Color onSecondary = Color(0xFFFFFFFF);
+
+  static const Color onBackground = Color(0xFF000000);
+
+  static const Color onSurface = Color(0xFF000000);
+
+  static const Color onError = Color(0xFFFFFFFF);
+
+  static const Color darkBackground = Color(0xFF21003D);
+
+  static const Color darkSurface = Color(0xFF1A4E7D);
+
+  static const Color darkPrimary = Color(0xFFF83758);
+
+  static const Color onDarkPrimary = Color(0xFFFFFFFF);
+
+  static const Color onDarkBackground = Color(0xFFFFFFFF);
+
+  static const Color onDarkSurface = Color(0xFFFFFFFF);
+
+  static const Color primaryYellow = Color(0xFFEDB310);
+
+  static const Color grey4 = Color(0xFFBBBBBB);
+
+  static const Color mediumGray2 = Color(0xFF808488);
+
+  static const Color textGrey = Color(0xFFA7A7A7);
+
+  static const Color scrollbarGrey = Color(0xFFE9E9E9);
+
+  static const Color transparentRed = Color(0x00FF6768);
+
+  // Added for compatibility with standard Flutter styling needs
   static const Color transparent = Colors.transparent;
-
-  // ─── Text Colors ───────────────────────────────────────────
-  static const Color textPrimary = Color(0xFF232327);
-  static const Color textSecondary = Color(0xFFA8A8A9);
-  static const Color grayStart = Color(0xFFA4A9B3);
-  static const Color grayprev = Color(0xFFC4C4C4);
-  static const Color yellowStar = Color(0xFFEEDB31);
-  static const Color textHint = Color(0xFFBBBBBB);
-  static const Color textDark = Color(0xFF21003D);
-
-  // ─── Background Colors ─────────────────────────────────────
-  static const Color scaffoldLight = Color(0xFFFFFFFF);
-  static const Color scaffoldDark = Color(0xFF121212);
-
-  // ─── Status Colors ─────────────────────────────────────────
-  static const Color success = Color(0xFF4CAF50);
-  static const Color error = Color(0xFFF44336);
-  static const Color warning = Color(0xFFFFC107);
-  static const Color info = Color(0xFF2196F3);
-
-  // ─── Onboarding ────────────────────────────────────────────
-  static const Color dotActive = Color(0xFF17223B);
-  static final Color dotInactive = dotActive.withValues(alpha: 0.2);
 }
