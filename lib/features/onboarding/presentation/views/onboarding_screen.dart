@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:stylish/core/utils/app_assets.dart';
 import 'package:stylish/core/utils/app_colors.dart';
-import 'package:stylish/core/utils/app_strings.dart';
+import 'package:stylish/l10n/generated/app_localizations.dart';
 import 'package:stylish/core/utils/app_styles.dart';
 import 'package:stylish/features/onboarding/data/models/onboarding_model.dart';
 import 'package:stylish/features/onboarding/presentation/view_models/onboarding_cubit.dart';
@@ -21,23 +21,30 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   late final PageController _pageController;
   late final OnboardingCubit _cubit;
 
-  final List<OnboardingModel> _pages = [
-    OnboardingModel(
-      image: AppAssets.onboardingChoose,
-      title: AppStrings.onboardingTitle1,
-      description: AppStrings.onboardingDesc1,
-    ),
-    OnboardingModel(
-      image: AppAssets.onboardingPayment,
-      title: AppStrings.onboardingTitle2,
-      description: AppStrings.onboardingDesc2,
-    ),
-    OnboardingModel(
-      image: AppAssets.onboardingDelivery,
-      title: AppStrings.onboardingTitle3,
-      description: AppStrings.onboardingDesc3,
-    ),
-  ];
+  late final List<OnboardingModel> _pages;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final l10n = AppLocalizations.of(context)!;
+    _pages = [
+      OnboardingModel(
+        image: AppAssets.onboardingChoose,
+        title: l10n.onboardingTitle1,
+        description: l10n.onboardingDesc1,
+      ),
+      OnboardingModel(
+        image: AppAssets.onboardingPayment,
+        title: l10n.onboardingTitle2,
+        description: l10n.onboardingDesc2,
+      ),
+      OnboardingModel(
+        image: AppAssets.onboardingDelivery,
+        title: l10n.onboardingTitle3,
+        description: l10n.onboardingDesc3,
+      ),
+    ];
+  }
 
   @override
   void initState() {
@@ -126,7 +133,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 onPressed:
                     state.currentPage < 2 ? _navigateToNextScreen : null,
                 child: Text(
-                  AppStrings.skip,
+                  AppLocalizations.of(context)!.skip,
                   style: AppStyles.medium16.copyWith(
                     color: AppColors.textSecondary,
                   ),
@@ -179,8 +186,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     duration: const Duration(milliseconds: 300),
                     child: Text(
                       state.currentPage == 2
-                          ? AppStrings.getStarted
-                          : AppStrings.next,
+                          ? AppLocalizations.of(context)!.getStarted
+                          : AppLocalizations.of(context)!.next,
                       key: ValueKey<int>(state.currentPage),
                       style: AppStyles.semiBold18.copyWith(
                         color: AppColors.white,

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:stylish/core/utils/app_assets.dart';
 import 'package:stylish/core/utils/app_colors.dart';
+import 'package:stylish/l10n/generated/app_localizations.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -92,7 +93,7 @@ class _SplashScreenState extends State<SplashScreen>
               SizedBox(height: 20.h),
               // App Name
               Text(
-                'Stylish',
+                AppLocalizations.of(context)!.appName,
                 style: GoogleFonts.libreCaslonText(
                   fontSize: 40.sp,
                   fontWeight: FontWeight.w700,

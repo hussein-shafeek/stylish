@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:stylish/core/utils/app_colors.dart';
 
-/// App Theme configuration for light and dark modes.
+/// App Theme configuration for light and dark modes with responsive design.
 class AppTheme {
   AppTheme._();
 
@@ -30,7 +31,7 @@ class AppTheme {
       centerTitle: true,
       iconTheme: const IconThemeData(color: AppColors.textPrimary),
       titleTextStyle: GoogleFonts.poppins(
-        fontSize: 18,
+        fontSize: 18.sp,
         fontWeight: FontWeight.w600,
         color: AppColors.textPrimary,
       ),
@@ -40,10 +41,10 @@ class AppTheme {
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.white,
         elevation: 0,
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 16.h),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
         textStyle: GoogleFonts.poppins(
-          fontSize: 16,
+          fontSize: 16.sp,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -51,11 +52,11 @@ class AppTheme {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.primary,
-        side: const BorderSide(color: AppColors.primary),
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        side: BorderSide(color: AppColors.primary, width: 1.w),
+        padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 16.h),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
         textStyle: GoogleFonts.poppins(
-          fontSize: 16,
+          fontSize: 16.sp,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -64,7 +65,7 @@ class AppTheme {
       style: TextButton.styleFrom(
         foregroundColor: AppColors.primary,
         textStyle: GoogleFonts.poppins(
-          fontSize: 14,
+          fontSize: 14.sp,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -72,26 +73,26 @@ class AppTheme {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: AppColors.white,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: AppColors.grayprev),
+        borderRadius: BorderRadius.circular(10.r),
+        borderSide: BorderSide(color: AppColors.grayprev, width: 1.w),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: AppColors.grayprev),
+        borderRadius: BorderRadius.circular(10.r),
+        borderSide: BorderSide(color: AppColors.grayprev, width: 1.w),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+        borderRadius: BorderRadius.circular(10.r),
+        borderSide: BorderSide(color: AppColors.primary, width: 1.5.w),
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: AppColors.error),
+        borderRadius: BorderRadius.circular(10.r),
+        borderSide: BorderSide(color: AppColors.error, width: 1.w),
       ),
-      hintStyle: GoogleFonts.poppins(color: AppColors.textHint, fontSize: 14),
+      hintStyle: GoogleFonts.poppins(color: AppColors.textHint, fontSize: 14.sp),
     ),
-    bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
       type: BottomNavigationBarType.fixed,
       backgroundColor: AppColors.white,
       selectedItemColor: AppColors.primary,
@@ -99,12 +100,14 @@ class AppTheme {
       showSelectedLabels: true,
       showUnselectedLabels: true,
       elevation: 8,
+      selectedLabelStyle: GoogleFonts.poppins(fontSize: 12.sp, fontWeight: FontWeight.w500),
+      unselectedLabelStyle: GoogleFonts.poppins(fontSize: 12.sp),
     ),
     cardTheme: CardThemeData(
       color: AppColors.white,
       elevation: 2,
       shadowColor: AppColors.black.withValues(alpha: 0.08),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
     ),
   );
 
@@ -132,7 +135,7 @@ class AppTheme {
       centerTitle: true,
       iconTheme: const IconThemeData(color: AppColors.white),
       titleTextStyle: GoogleFonts.poppins(
-        fontSize: 18,
+        fontSize: 18.sp,
         fontWeight: FontWeight.w600,
         color: AppColors.white,
       ),
@@ -142,10 +145,10 @@ class AppTheme {
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.white,
         elevation: 0,
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 16.h),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
         textStyle: GoogleFonts.poppins(
-          fontSize: 16,
+          fontSize: 16.sp,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -153,35 +156,37 @@ class AppTheme {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: const Color(0xFF1E1E1E),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFF3F3F46)),
+        borderRadius: BorderRadius.circular(10.r),
+        borderSide: BorderSide(color: const Color(0xFF3F3F46), width: 1.w),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: Color(0xFF3F3F46)),
+        borderRadius: BorderRadius.circular(10.r),
+        borderSide: BorderSide(color: const Color(0xFF3F3F46), width: 1.w),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(10),
-        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+        borderRadius: BorderRadius.circular(10.r),
+        borderSide: BorderSide(color: AppColors.primary, width: 1.5.w),
       ),
-      hintStyle: GoogleFonts.poppins(color: AppColors.textSecondary, fontSize: 14),
+      hintStyle: GoogleFonts.poppins(color: AppColors.textSecondary, fontSize: 14.sp),
     ),
-    bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
       type: BottomNavigationBarType.fixed,
-      backgroundColor: Color(0xFF1E1E1E),
+      backgroundColor: const Color(0xFF1E1E1E),
       selectedItemColor: AppColors.primary,
       unselectedItemColor: AppColors.textSecondary,
       showSelectedLabels: true,
       showUnselectedLabels: true,
       elevation: 8,
+      selectedLabelStyle: GoogleFonts.poppins(fontSize: 12.sp, fontWeight: FontWeight.w500),
+      unselectedLabelStyle: GoogleFonts.poppins(fontSize: 12.sp),
     ),
     cardTheme: CardThemeData(
       color: const Color(0xFF2C2C2C),
       elevation: 2,
       shadowColor: AppColors.black.withValues(alpha: 0.3),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
     ),
   );
 }

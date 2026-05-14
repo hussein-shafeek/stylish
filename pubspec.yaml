@@ -23,6 +23,7 @@ dependencies:
   flutter_secure_storage: ^10.2.0
   intl: ^0.20.2
   equatable: ^2.0.7
+  flutter_gen: ^5.14.1
 
   # TODO: Uncomment when needed
   # dio: ^5.9.2
@@ -36,6 +37,7 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  generate: true
 
   assets:
     - assets/images/
