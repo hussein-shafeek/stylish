@@ -13,23 +13,23 @@ class RegisterViewBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 32.h),
+      padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 19.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const RegisterHeader(),
-          SizedBox(height: 36.h),
+          SizedBox(height: 33.h),
           const RegisterForm(),
-          SizedBox(height: 36.h),
+          SizedBox(height: 40.h),
           const SocialLoginSection(),
-          SizedBox(height: 36.h),
+          SizedBox(height: 29.h),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
                 'I Already Have an Account ',
                 style: AppTextStyles.regular14.copyWith(
-                  color: AppColors.mediumGray2,
+                  color: AppColors.mediumGray3,
                 ),
               ),
               GestureDetector(
@@ -38,10 +38,10 @@ class RegisterViewBody extends StatelessWidget {
                 },
                 child: Text(
                   'Login',
-                  style: AppTextStyles.bold14.copyWith(
-                    color: AppColors.primary,
+                  style: AppTextStyles.semiBold14.copyWith(
+                    color: AppColors.darkPrimary,
                     decoration: TextDecoration.underline,
-                    decorationColor: AppColors.primary,
+                    decorationColor: AppColors.darkPrimary,
                   ),
                 ),
               ),

@@ -41,11 +41,7 @@ class _RegisterFormState extends State<RegisterForm> {
           CustomTextField(
             controller: _emailController,
             hintText: 'Username or Email',
-            prefixIcon: Icon(
-              Icons.person,
-              color: AppColors.mediumGray2,
-              size: 24.w,
-            ),
+            prefixIcon: Icon(Icons.person),
             validator: (value) {
               if (value == null || value.isEmpty) {
                 return 'Please enter username or email';
@@ -53,16 +49,12 @@ class _RegisterFormState extends State<RegisterForm> {
               return null;
             },
           ),
-          SizedBox(height: 20.h),
+          SizedBox(height: 30.h),
           CustomTextField(
             controller: _passwordController,
             hintText: 'Password',
             obscureText: _isPasswordObscured,
-            prefixIcon: Icon(
-              Icons.lock,
-              color: AppColors.mediumGray2,
-              size: 24.w,
-            ),
+            prefixIcon: Icon(Icons.lock),
             suffixIcon: IconButton(
               icon: SvgPicture.asset(
                 _isPasswordObscured
@@ -88,16 +80,12 @@ class _RegisterFormState extends State<RegisterForm> {
               return null;
             },
           ),
-          SizedBox(height: 20.h),
+          SizedBox(height: 30.h),
           CustomTextField(
             controller: _confirmPasswordController,
             hintText: 'Confirm Password',
             obscureText: _isConfirmPasswordObscured,
-            prefixIcon: Icon(
-              Icons.lock,
-              color: AppColors.mediumGray2,
-              size: 24.w,
-            ),
+            prefixIcon: Icon(Icons.lock),
             suffixIcon: IconButton(
               icon: SvgPicture.asset(
                 _isConfirmPasswordObscured
@@ -122,30 +110,30 @@ class _RegisterFormState extends State<RegisterForm> {
               return null;
             },
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: 19.h),
           RichText(
             text: TextSpan(
               text: 'By clicking the ',
               style: AppTextStyles.regular12.copyWith(
-                color: AppColors.mediumGray2,
+                color: AppColors.mediumGray3,
               ),
               children: [
                 TextSpan(
                   text: 'Register',
-                  style: AppTextStyles.regular12.copyWith(
-                    color: AppColors.primary,
+                  style: AppTextStyles.semiBold12.copyWith(
+                    color: AppColors.darkPrimary,
                   ),
                 ),
                 TextSpan(
                   text: ' button, you agree to the public offer',
                   style: AppTextStyles.regular12.copyWith(
-                    color: AppColors.mediumGray2,
+                    color: AppColors.mediumGray3,
                   ),
                 ),
               ],
             ),
           ),
-          SizedBox(height: 36.h),
+          SizedBox(height: 38.h),
           BlocConsumer<RegisterCubit, RegisterState>(
             listener: (context, state) {
               if (state is RegisterSuccess) {
