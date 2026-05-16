@@ -34,11 +34,7 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
           CustomTextField(
             controller: _emailController,
             hintText: 'Enter your email address',
-            prefixIcon: Icon(
-              Icons.email,
-              color: AppColors.mediumGray2,
-              size: 24.w,
-            ),
+            prefixIcon: const Icon(Icons.email),
             validator: (value) {
               if (value == null || value.isEmpty) {
                 return 'Please enter your email address';
@@ -49,25 +45,25 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
               return null;
             },
           ),
-          SizedBox(height: 24.h),
+          SizedBox(height: 26.h),
           RichText(
             text: TextSpan(
               text: '* ',
               style: AppTextStyles.regular12.copyWith(
-                color: AppColors.primary,
+                color: AppColors.darkPrimary,
               ),
               children: [
                 TextSpan(
                   text:
                       'We will send you a message to set or reset\nyour new password',
                   style: AppTextStyles.regular12.copyWith(
-                    color: AppColors.mediumGray2,
+                    color: AppColors.hintColor,
                   ),
                 ),
               ],
             ),
           ),
-          SizedBox(height: 36.h),
+          SizedBox(height: 30.h),
           BlocConsumer<ForgotPasswordCubit, ForgotPasswordState>(
             listener: (context, state) {
               if (state is ForgotPasswordSuccess) {
@@ -77,9 +73,9 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
                 Navigator.of(context).pop();
               }
               if (state is ForgotPasswordFailure) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(state.errMessage)),
-                );
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(state.errMessage)));
               }
             },
             builder: (context, state) {
