@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:stylish/core/utils/app_colors.dart';
+import 'package:stylish/config/local/cache_helper.dart';
 import 'package:stylish/features/onboarding/data/models/onboarding_model.dart';
 import 'package:stylish/features/onboarding/presentation/view_models/onboarding_cubit.dart';
 import 'package:stylish/features/onboarding/presentation/views/widgets/onboarding_bottom_section.dart';
@@ -50,12 +52,11 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
   }
 
   void _navigateToNextScreen() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Onboarding completed! Login screen coming soon.'),
-        backgroundColor: AppColors.primary,
-      ),
-    );
+    CacheHelper.setBool(key: 'seen_onboarding', value: true).then((_) {
+      if (mounted) {
+        context.goNamed('login');
+      }
+    });
   }
 
   @override

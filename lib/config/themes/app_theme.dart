@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:stylish/core/utils/app_colors.dart';
@@ -29,6 +30,11 @@ class AppTheme {
       elevation: 0,
       scrolledUnderElevation: 0.5,
       centerTitle: true,
+      systemOverlayStyle: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.light,
+      ),
       iconTheme: const IconThemeData(color: AppColors.onSurface),
       titleTextStyle: GoogleFonts.poppins(
         fontSize: 18.sp,
@@ -42,7 +48,9 @@ class AppTheme {
         foregroundColor: AppColors.surface,
         elevation: 0,
         padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 16.h),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10.r),
+        ),
         textStyle: GoogleFonts.poppins(
           fontSize: 16.sp,
           fontWeight: FontWeight.w600,
@@ -54,7 +62,9 @@ class AppTheme {
         foregroundColor: AppColors.primary,
         side: BorderSide(color: AppColors.primary, width: 1.w),
         padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 16.h),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10.r),
+        ),
         textStyle: GoogleFonts.poppins(
           fontSize: 16.sp,
           fontWeight: FontWeight.w600,
@@ -100,7 +110,10 @@ class AppTheme {
       showSelectedLabels: true,
       showUnselectedLabels: true,
       elevation: 8,
-      selectedLabelStyle: GoogleFonts.poppins(fontSize: 12.sp, fontWeight: FontWeight.w500),
+      selectedLabelStyle: GoogleFonts.poppins(
+        fontSize: 12.sp,
+        fontWeight: FontWeight.w500,
+      ),
       unselectedLabelStyle: GoogleFonts.poppins(fontSize: 12.sp),
     ),
     cardTheme: CardThemeData(
@@ -133,6 +146,11 @@ class AppTheme {
       elevation: 0,
       scrolledUnderElevation: 0.5,
       centerTitle: true,
+      systemOverlayStyle: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+      ),
       iconTheme: const IconThemeData(color: AppColors.onDarkSurface),
       titleTextStyle: GoogleFonts.poppins(
         fontSize: 18.sp,
@@ -146,7 +164,9 @@ class AppTheme {
         foregroundColor: AppColors.onDarkPrimary,
         elevation: 0,
         padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 16.h),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(10.r),
+        ),
         textStyle: GoogleFonts.poppins(
           fontSize: 16.sp,
           fontWeight: FontWeight.w600,
@@ -169,7 +189,10 @@ class AppTheme {
         borderRadius: BorderRadius.circular(10.r),
         borderSide: BorderSide(color: AppColors.darkPrimary, width: 1.5.w),
       ),
-      hintStyle: GoogleFonts.poppins(color: AppColors.textGrey, fontSize: 14.sp),
+      hintStyle: GoogleFonts.poppins(
+        color: AppColors.textGrey,
+        fontSize: 14.sp,
+      ),
     ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       type: BottomNavigationBarType.fixed,
@@ -179,7 +202,10 @@ class AppTheme {
       showSelectedLabels: true,
       showUnselectedLabels: true,
       elevation: 8,
-      selectedLabelStyle: GoogleFonts.poppins(fontSize: 12.sp, fontWeight: FontWeight.w500),
+      selectedLabelStyle: GoogleFonts.poppins(
+        fontSize: 12.sp,
+        fontWeight: FontWeight.w500,
+      ),
       unselectedLabelStyle: GoogleFonts.poppins(fontSize: 12.sp),
     ),
     cardTheme: CardThemeData(

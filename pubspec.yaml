@@ -1,6 +1,6 @@
 name: stylish
 description: "Stylish - eCommerce Fashion App"
-publish_to: 'none'
+publish_to: "none"
 version: 1.0.0+1
 
 environment:
@@ -28,7 +28,7 @@ dependencies:
   # TODO: Uncomment when needed
   # dio: ^5.9.2
   # dartz: ^0.10.1
-  # flutter_svg: ^2.0.17
+  flutter_svg: ^2.0.17
 
 dev_dependencies:
   flutter_test:
@@ -43,7 +43,7 @@ flutter:
 
   assets:
     - assets/images/
-    - assets/svg/
+    - assets/icons/
 
   # fonts:
   #   - family: Poppins

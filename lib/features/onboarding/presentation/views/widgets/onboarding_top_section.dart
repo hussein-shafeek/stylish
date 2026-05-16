@@ -22,7 +22,7 @@ class OnboardingTopSection extends StatelessWidget {
     return BlocBuilder<OnboardingCubit, OnboardingState>(
       builder: (context, state) {
         return Padding(
-          padding: EdgeInsets.symmetric(horizontal: 17.w, vertical: 12.h),
+          padding: EdgeInsets.symmetric(horizontal: 17.w, vertical: 1.h),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [

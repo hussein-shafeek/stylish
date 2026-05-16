@@ -5,9 +5,9 @@ class Routes {
   static const String onboardingView = '/';
 
   // TODO: Uncomment routes as features are implemented
-  // static const String loginView = '/login';
-  // static const String signUpView = '/sign_up';
-  // static const String forgotPasswordView = '/forgot_password';
+  static const String loginView = '/login';
+  static const String signUpView = '/sign_up';
+  static const String forgotPasswordView = '/forgot_password';
   // static const String homeView = '/home';
   // static const String productDetailsView = '/product_details';
   // static const String cartView = '/cart';

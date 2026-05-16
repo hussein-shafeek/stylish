@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:stylish/core/utils/app_colors.dart';
+import 'package:stylish/config/local/cache_helper.dart';
 import 'package:stylish/stylish_app.dart';
 
 void main() async {
@@ -20,8 +21,8 @@ void main() async {
     DeviceOrientation.portraitDown,
   ]);
 
-  // TODO: Initialize services when needed
-  // await CacheHelper.initialSharedPreference();
+  // Initialize services
+  await CacheHelper.initialSharedPreference();
   // await CacheHelperSecure.initialSecureStorage();
 
   runApp(const StylishApp());

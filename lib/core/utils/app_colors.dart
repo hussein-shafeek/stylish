@@ -37,7 +37,13 @@ abstract class AppColors {
 
   static const Color grey4 = Color(0xFFBBBBBB);
 
-  static const Color mediumGray2 = Color(0xFF808488);
+  static const Color mediumGray2 = Color(0xFFA0A0A1);
+
+  static const Color mediumGray3 = Color(0xFF575757);
+
+  static const Color iconsColor = Color(0xFF626262);
+
+  static const Color hintColor = Color(0xFF676767);
 
   static const Color textGrey = Color(0xFFA0A0A1);
 
