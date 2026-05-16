@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:stylish/core/utils/app_colors.dart';
-import 'package:stylish/core/utils/app_styles.dart';
-import 'package:stylish/features/auth/presentation/view_models/register/register_cubit.dart';
-import 'package:stylish/core/widgets/custom_button.dart';
 import 'package:stylish/core/widgets/custom_text_field.dart';
+import 'package:stylish/features/auth/presentation/views/widgets/register_agreement_text.dart';
+import 'package:stylish/features/auth/presentation/views/widgets/register_form_action.dart';
 
 class RegisterForm extends StatefulWidget {
   const RegisterForm({super.key});
@@ -41,7 +38,7 @@ class _RegisterFormState extends State<RegisterForm> {
           CustomTextField(
             controller: _emailController,
             hintText: 'Username or Email',
-            prefixIcon: Icon(Icons.person),
+            prefixIcon: const Icon(Icons.person),
             validator: (value) {
               if (value == null || value.isEmpty) {
                 return 'Please enter username or email';
@@ -54,13 +51,12 @@ class _RegisterFormState extends State<RegisterForm> {
             controller: _passwordController,
             hintText: 'Password',
             obscureText: _isPasswordObscured,
-            prefixIcon: Icon(Icons.lock),
+            prefixIcon: const Icon(Icons.lock),
             suffixIcon: IconButton(
               icon: SvgPicture.asset(
                 _isPasswordObscured
                     ? 'assets/icons/visibility_off.svg'
                     : 'assets/icons/visibility.svg',
-
                 width: 24.w,
                 height: 24.w,
               ),
@@ -85,7 +81,7 @@ class _RegisterFormState extends State<RegisterForm> {
             controller: _confirmPasswordController,
             hintText: 'Confirm Password',
             obscureText: _isConfirmPasswordObscured,
-            prefixIcon: Icon(Icons.lock),
+            prefixIcon: const Icon(Icons.lock),
             suffixIcon: IconButton(
               icon: SvgPicture.asset(
                 _isConfirmPasswordObscured
@@ -111,56 +107,12 @@ class _RegisterFormState extends State<RegisterForm> {
             },
           ),
           SizedBox(height: 19.h),
-          RichText(
-            text: TextSpan(
-              text: 'By clicking the ',
-              style: AppTextStyles.regular12.copyWith(
-                color: AppColors.mediumGray3,
-              ),
-              children: [
-                TextSpan(
-                  text: 'Register',
-                  style: AppTextStyles.semiBold12.copyWith(
-                    color: AppColors.darkPrimary,
-                  ),
-                ),
-                TextSpan(
-                  text: ' button, you agree to the public offer',
-                  style: AppTextStyles.regular12.copyWith(
-                    color: AppColors.mediumGray3,
-                  ),
-                ),
-              ],
-            ),
-          ),
+          const RegisterAgreementText(),
           SizedBox(height: 38.h),
-          BlocConsumer<RegisterCubit, RegisterState>(
-            listener: (context, state) {
-              if (state is RegisterSuccess) {
-                // Navigate to home or login
-              }
-              if (state is RegisterFailure) {
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(SnackBar(content: Text(state.errMessage)));
-              }
-            },
-            builder: (context, state) {
-              if (state is RegisterLoading) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              return CustomButton(
-                text: 'Create Account',
-                onPressed: () {
-                  if (_formKey.currentState!.validate()) {
-                    context.read<RegisterCubit>().register(
-                      email: _emailController.text,
-                      password: _passwordController.text,
-                    );
-                  }
-                },
-              );
-            },
+          RegisterFormAction(
+            formKey: _formKey,
+            emailController: _emailController,
+            passwordController: _passwordController,
           ),
         ],
       ),

@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:stylish/core/utils/app_colors.dart';
-import 'package:stylish/core/utils/app_styles.dart';
-import 'package:stylish/features/auth/presentation/view_models/forgot_password/forgot_password_cubit.dart';
-import 'package:stylish/core/widgets/custom_button.dart';
 import 'package:stylish/core/widgets/custom_text_field.dart';
+import 'package:stylish/features/auth/presentation/views/widgets/forgot_password_form_action.dart';
+import 'package:stylish/features/auth/presentation/views/widgets/forgot_password_note.dart';
 
 class ForgotPasswordForm extends StatefulWidget {
   const ForgotPasswordForm({super.key});
@@ -46,53 +43,11 @@ class _ForgotPasswordFormState extends State<ForgotPasswordForm> {
             },
           ),
           SizedBox(height: 26.h),
-          RichText(
-            text: TextSpan(
-              text: '* ',
-              style: AppTextStyles.regular12.copyWith(
-                color: AppColors.darkPrimary,
-              ),
-              children: [
-                TextSpan(
-                  text:
-                      'We will send you a message to set or reset\nyour new password',
-                  style: AppTextStyles.regular12.copyWith(
-                    color: AppColors.hintColor,
-                  ),
-                ),
-              ],
-            ),
-          ),
+          const ForgotPasswordNote(),
           SizedBox(height: 30.h),
-          BlocConsumer<ForgotPasswordCubit, ForgotPasswordState>(
-            listener: (context, state) {
-              if (state is ForgotPasswordSuccess) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Password reset link sent!')),
-                );
-                Navigator.of(context).pop();
-              }
-              if (state is ForgotPasswordFailure) {
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(SnackBar(content: Text(state.errMessage)));
-              }
-            },
-            builder: (context, state) {
-              if (state is ForgotPasswordLoading) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              return CustomButton(
-                text: 'Submit',
-                onPressed: () {
-                  if (_formKey.currentState!.validate()) {
-                    context.read<ForgotPasswordCubit>().forgotPassword(
-                      email: _emailController.text,
-                    );
-                  }
-                },
-              );
-            },
+          ForgotPasswordFormAction(
+            formKey: _formKey,
+            emailController: _emailController,
           ),
         ],
       ),
