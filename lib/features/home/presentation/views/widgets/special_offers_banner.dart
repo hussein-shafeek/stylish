@@ -24,7 +24,7 @@ class SpecialOffersBanner extends StatelessWidget {
         child: Row(
           children: [
             Image.asset(
-              'assets/images/2.0x/image1.png', // Placeholder, using any image as the Special Offers icon
+              'assets/images/image1.png', // Placeholder, using any image as the Special Offers icon
               width: 60.w,
               height: 60.h,
               errorBuilder: (context, error, stackTrace) => Container(

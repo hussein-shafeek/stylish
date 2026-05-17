@@ -76,7 +76,7 @@ class TrendingProductsSection extends StatelessWidget {
             padding: EdgeInsets.only(left: 16.w),
             children: const [
               ProductCard(
-                imagePath: 'assets/images/2.0x/image4.png',
+                imagePath: 'assets/images/image4.png',
                 title: 'IWC Schaffhausen',
                 description: '2021 Pilot\'s Watch "SIHH 2019" 44mm',
                 price: 650,
@@ -86,7 +86,7 @@ class TrendingProductsSection extends StatelessWidget {
                 reviews: 56890,
               ),
               ProductCard(
-                imagePath: 'assets/images/2.0x/image5.png',
+                imagePath: 'assets/images/image5.png',
                 title: 'Labbin White Sneakers',
                 description: 'For Men and Female',
                 price: 650,

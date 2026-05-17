@@ -28,7 +28,7 @@ class FlatAndHeelsBanner extends StatelessWidget {
               top: 0,
               bottom: 0,
               child: Image.asset(
-                'assets/images/2.0x/image3.png', // Assuming it's the heels image
+                'assets/images/image3.png', // Assuming it's the heels image
                 width: 150.w,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) => Container(

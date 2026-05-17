@@ -11,7 +11,7 @@ class HotSummerSaleBanner extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(8.r),
         child: Image.asset(
-          'assets/images/2.0x/sale2.png', // Assuming sale2 is Hot Summer Sale
+          'assets/images/sale2.png', // Assuming sale2 is Hot Summer Sale
           fit: BoxFit.cover,
           errorBuilder: (context, error, stackTrace) => Container(
             height: 150.h,

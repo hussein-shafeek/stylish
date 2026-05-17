@@ -21,9 +21,9 @@ class _BannerCarouselSectionState extends State<BannerCarouselSection> {
           child: PageView(
             controller: _pageController,
             children: [
-              _buildBanner('assets/images/2.0x/sale.png'), // Assume sale.png is the 50-40% OFF banner
-              _buildBanner('assets/images/2.0x/sale.png'),
-              _buildBanner('assets/images/2.0x/sale.png'),
+              _buildBanner('assets/images/sale.png'), // Assume sale.png is the 50-40% OFF banner
+              _buildBanner('assets/images/sale.png'),
+              _buildBanner('assets/images/sale.png'),
             ],
           ),
         ),

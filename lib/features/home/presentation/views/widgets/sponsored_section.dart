@@ -38,7 +38,7 @@ class SponsoredSection extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.vertical(top: Radius.circular(8.r)),
                   child: Image.asset(
-                    'assets/images/2.0x/sale3.png', // Assuming sale3 is Sponsored up to 50% Off
+                    'assets/images/sale3.png', // Assuming sale3 is Sponsored up to 50% Off
                     width: double.infinity,
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) => Container(

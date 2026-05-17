@@ -76,7 +76,7 @@ class DealOfTheDaySection extends StatelessWidget {
             padding: EdgeInsets.only(left: 16.w),
             children: const [
               ProductCard(
-                imagePath: 'assets/images/2.0x/image1.png',
+                imagePath: 'assets/images/image1.png',
                 title: 'Women Printed Kurta',
                 description: 'Neque porro quisquam est qui dolorem ipsum quia',
                 price: 1500,
@@ -86,7 +86,7 @@ class DealOfTheDaySection extends StatelessWidget {
                 reviews: 56890,
               ),
               ProductCard(
-                imagePath: 'assets/images/2.0x/image2.png',
+                imagePath: 'assets/images/image2.png',
                 title: 'HRX by Hrithik Roshan',
                 description: 'Neque porro quisquam est qui dolorem ipsum quia',
                 price: 2499,
