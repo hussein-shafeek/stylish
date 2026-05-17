@@ -100,12 +100,13 @@ class DealOfTheDaySection extends StatelessWidget {
                 ],
               ),
               Positioned(
-                right: 16.w,
-                top: 60.h, // Centered vertically on the product image part (120.h)
+                right: 8.w,
+                top: 42.h, // Centered vertically on the product image (120.h)
                 child: Container(
-                  padding: EdgeInsets.all(8.w),
+                  width: 36.w,
+                  height: 36.h,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.9),
+                    color: const Color(0xFFE5E9EF), // Light grey matching design
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
@@ -116,9 +117,9 @@ class DealOfTheDaySection extends StatelessWidget {
                     ],
                   ),
                   child: Icon(
-                    Icons.arrow_forward_ios,
-                    color: Colors.black,
-                    size: 14.w,
+                    Icons.chevron_right,
+                    color: const Color(0xFF5A667A), // Darker grey icon
+                    size: 22.w,
                   ),
                 ),
               ),
