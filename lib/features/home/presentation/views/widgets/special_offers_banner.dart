@@ -24,12 +24,13 @@ class SpecialOffersBanner extends StatelessWidget {
         child: Row(
           children: [
             Image.asset(
-              'assets/images/image1.png', // Placeholder, using any image as the Special Offers icon
-              width: 60.w,
-              height: 60.h,
+              'assets/images/offer.png',
+              width: 76.w,
+              height: 76.h,
+              fit: BoxFit.contain,
               errorBuilder: (context, error, stackTrace) => Container(
-                width: 60.w,
-                height: 60.h,
+                width: 76.w,
+                height: 76.h,
                 color: Colors.grey[200],
                 child: const Icon(Icons.local_offer, color: Colors.pink),
               ),
@@ -45,7 +46,7 @@ class SpecialOffersBanner extends StatelessWidget {
                         'Special Offers',
                         style: TextStyle(
                           fontSize: 16.sp,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: Colors.black,
                         ),
                       ),
@@ -54,18 +55,20 @@ class SpecialOffersBanner extends StatelessWidget {
                         padding: EdgeInsets.all(4.w),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(color: Colors.grey[300]!),
+                          border: Border.all(color: Colors.grey[300]!, width: 1),
                         ),
                         child: Text('😱', style: TextStyle(fontSize: 12.sp)),
                       ),
                     ],
                   ),
-                  SizedBox(height: 8.h),
+                  SizedBox(height: 6.h),
                   Text(
-                    'We make sure you get the offer you need at best prices',
+                    'We make sure you get the\noffer you need at best prices',
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: const Color(0xFFBBBBBB),
+                      fontWeight: FontWeight.w400,
+                      color: const Color(0xFF424242), // Darker grey for better readability matching design
+                      height: 1.3,
                     ),
                   ),
                 ],
