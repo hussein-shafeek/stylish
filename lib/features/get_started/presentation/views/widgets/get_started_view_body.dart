@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:stylish/core/utils/app_styles.dart';
 import 'package:stylish/core/widgets/custom_button.dart';
+import 'package:go_router/go_router.dart';
 
 class GetStartedViewBody extends StatelessWidget {
   const GetStartedViewBody({super.key});
@@ -55,7 +56,7 @@ class GetStartedViewBody extends StatelessWidget {
               CustomButton(
                 text: 'Get Started',
                 onPressed: () {
-                  // Navigate to Home
+                  context.goNamed('home');
                 },
               ),
             ],

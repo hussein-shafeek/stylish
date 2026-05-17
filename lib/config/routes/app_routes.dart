@@ -10,6 +10,7 @@ import 'package:stylish/features/auth/presentation/views/login_screen.dart';
 import 'package:stylish/features/auth/presentation/views/register_screen.dart';
 import 'package:stylish/features/auth/presentation/views/forgot_password_screen.dart';
 import 'package:stylish/features/get_started/presentation/views/get_started_view.dart';
+import 'package:stylish/features/home/presentation/views/home_screen.dart';
 
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(
   debugLabel: 'root',
@@ -82,6 +83,16 @@ final GoRouter router = GoRouter(
         return PageFadeTransitionRouter(
           key: state.pageKey,
           child: const GetStartedView(),
+        );
+      },
+    ),
+    GoRoute(
+      path: Routes.homeView,
+      name: 'home',
+      pageBuilder: (context, state) {
+        return PageFadeTransitionRouter(
+          key: state.pageKey,
+          child: const HomeScreen(),
         );
       },
     ),
