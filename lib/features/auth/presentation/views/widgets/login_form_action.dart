@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:stylish/features/auth/presentation/view_models/login/login_cubit.dart';
+import 'package:go_router/go_router.dart';
 import 'package:stylish/core/widgets/custom_button.dart';
 
 class LoginFormAction extends StatelessWidget {
@@ -19,33 +18,13 @@ class LoginFormAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<LoginCubit, LoginState>(
-      listener: (context, state) {
-        if (state is LoginSuccess) {
-          // Navigate to home
-          // context.goNamed('home');
+    // TODO: Re-integrate BlocConsumer<LoginCubit, LoginState> when backend is ready
+    return CustomButton(
+      text: 'Login',
+      onPressed: () {
+        if (_formKey.currentState!.validate()) {
+          context.goNamed('get_started');
         }
-        if (state is LoginFailure) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.errMessage)),
-          );
-        }
-      },
-      builder: (context, state) {
-        if (state is LoginLoading) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        return CustomButton(
-          text: 'Login',
-          onPressed: () {
-            if (_formKey.currentState!.validate()) {
-              context.read<LoginCubit>().login(
-                    email: _emailController.text,
-                    password: _passwordController.text,
-                  );
-            }
-          },
-        );
       },
     );
   }

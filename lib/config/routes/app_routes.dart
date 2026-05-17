@@ -5,12 +5,11 @@ import 'package:stylish/config/routes/routes.dart';
 import 'package:stylish/core/animations/page_fade_transition.dart';
 import 'package:stylish/features/onboarding/presentation/views/onboarding_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:stylish/features/auth/presentation/view_models/login/login_cubit.dart';
-import 'package:stylish/features/auth/presentation/view_models/register/register_cubit.dart';
 import 'package:stylish/features/auth/presentation/view_models/forgot_password/forgot_password_cubit.dart';
 import 'package:stylish/features/auth/presentation/views/login_screen.dart';
 import 'package:stylish/features/auth/presentation/views/register_screen.dart';
 import 'package:stylish/features/auth/presentation/views/forgot_password_screen.dart';
+import 'package:stylish/features/get_started/presentation/views/get_started_view.dart';
 
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(
   debugLabel: 'root',
@@ -49,10 +48,7 @@ final GoRouter router = GoRouter(
       pageBuilder: (context, state) {
         return PageFadeTransitionRouter(
           key: state.pageKey,
-          child: BlocProvider(
-            create: (context) => LoginCubit(),
-            child: const LoginScreen(),
-          ),
+          child: const LoginScreen(),
         );
       },
     ),
@@ -62,10 +58,7 @@ final GoRouter router = GoRouter(
       pageBuilder: (context, state) {
         return PageFadeTransitionRouter(
           key: state.pageKey,
-          child: BlocProvider(
-            create: (context) => RegisterCubit(),
-            child: const RegisterScreen(),
-          ),
+          child: const RegisterScreen(),
         );
       },
     ),
@@ -79,6 +72,16 @@ final GoRouter router = GoRouter(
             create: (context) => ForgotPasswordCubit(),
             child: const ForgotPasswordScreen(),
           ),
+        );
+      },
+    ),
+    GoRoute(
+      path: Routes.getStartedView,
+      name: 'get_started',
+      pageBuilder: (context, state) {
+        return PageFadeTransitionRouter(
+          key: state.pageKey,
+          child: const GetStartedView(),
         );
       },
     ),

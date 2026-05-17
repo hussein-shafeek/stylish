@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:stylish/features/auth/presentation/view_models/register/register_cubit.dart';
+import 'package:go_router/go_router.dart';
 import 'package:stylish/core/widgets/custom_button.dart';
 
 class RegisterFormAction extends StatelessWidget {
@@ -19,32 +18,13 @@ class RegisterFormAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<RegisterCubit, RegisterState>(
-      listener: (context, state) {
-        if (state is RegisterSuccess) {
-          // Navigate to home or login
+    // TODO: Re-integrate BlocConsumer<RegisterCubit, RegisterState> when backend is ready
+    return CustomButton(
+      text: 'Create Account',
+      onPressed: () {
+        if (_formKey.currentState!.validate()) {
+          context.goNamed('get_started');
         }
-        if (state is RegisterFailure) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.errMessage)),
-          );
-        }
-      },
-      builder: (context, state) {
-        if (state is RegisterLoading) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        return CustomButton(
-          text: 'Create Account',
-          onPressed: () {
-            if (_formKey.currentState!.validate()) {
-              context.read<RegisterCubit>().register(
-                    email: _emailController.text,
-                    password: _passwordController.text,
-                  );
-            }
-          },
-        );
       },
     );
   }

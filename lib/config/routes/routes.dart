@@ -8,6 +8,7 @@ class Routes {
   static const String loginView = '/login';
   static const String signUpView = '/sign_up';
   static const String forgotPasswordView = '/forgot_password';
+  static const String getStartedView = '/get_started';
   // static const String homeView = '/home';
   // static const String productDetailsView = '/product_details';
   // static const String cartView = '/cart';
