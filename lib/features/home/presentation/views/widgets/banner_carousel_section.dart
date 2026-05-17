@@ -47,13 +47,70 @@ class _BannerCarouselSectionState extends State<BannerCarouselSection> {
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12.r),
-        child: Image.asset(
-          imagePath,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) => Container(
-            color: Colors.pink[100],
-            child: const Center(child: Text("Banner Placeholder")),
-          ),
+        child: Stack(
+          children: [
+            SizedBox(
+              width: double.infinity,
+              height: double.infinity,
+              child: Image.asset(
+                imagePath,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => Container(
+                  color: Colors.pink[100],
+                  child: const Center(child: Text("Banner Placeholder")),
+                ),
+              ),
+            ),
+            Positioned(
+              left: 24.w,
+              top: 36.h,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '50-40% OFF',
+                    style: TextStyle(
+                      fontSize: 24.sp,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  SizedBox(height: 8.h),
+                  Text(
+                    'Now in (product)\nAll colours',
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      color: Colors.white,
+                      height: 1.2,
+                    ),
+                  ),
+                  SizedBox(height: 16.h),
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.white, width: 1),
+                      borderRadius: BorderRadius.circular(6.r),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          'Shop Now',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        SizedBox(width: 4.w),
+                        Icon(Icons.arrow_forward, color: Colors.white, size: 14.w),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

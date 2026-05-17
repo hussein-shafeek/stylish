@@ -24,25 +24,12 @@ class CustomAppBar extends StatelessWidget {
               height: 24.h,
             ),
           ),
-          Row(
-            children: [
-              Image.asset(
-                'assets/images/logo_home.png', // Looking at git status, this seems to be the one
-                width: 32.w,
-                height: 32.h,
-                errorBuilder: (context, error, stackTrace) => 
-                  Image.asset('assets/images/stylish_logo.png', width: 32.w, height: 32.h),
-              ),
-              SizedBox(width: 8.w),
-              Text(
-                'Stylish',
-                style: TextStyle(
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
-                  color: const Color(0xFF4392F9),
-                ),
-              ),
-            ],
+          Image.asset(
+            'assets/images/logo_home.png',
+            height: 32.h,
+            fit: BoxFit.contain,
+            errorBuilder: (context, error, stackTrace) => 
+              Image.asset('assets/images/stylish_logo.png', height: 32.h),
           ),
           CircleAvatar(
             radius: 20.r,

@@ -62,7 +62,10 @@ class FlatAndHeelsBanner extends StatelessWidget {
                   ),
                   SizedBox(height: 16.h),
                   Container(
-                    padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 6.h,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFF83758), // Pink button
                       borderRadius: BorderRadius.circular(4.r),
@@ -72,10 +75,17 @@ class FlatAndHeelsBanner extends StatelessWidget {
                       children: [
                         Text(
                           'Visit now',
-                          style: TextStyle(color: Colors.white, fontSize: 12.sp),
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12.sp,
+                          ),
                         ),
                         SizedBox(width: 4.w),
-                        Icon(Icons.arrow_forward, color: Colors.white, size: 14.w),
+                        Icon(
+                          Icons.arrow_forward,
+                          color: Colors.white,
+                          size: 14.w,
+                        ),
                       ],
                     ),
                   ),
