@@ -55,7 +55,10 @@ class SpecialOffersBanner extends StatelessWidget {
                         padding: EdgeInsets.all(4.w),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(color: Colors.grey[300]!, width: 1),
+                          border: Border.all(
+                            color: Colors.grey[300]!,
+                            width: 1,
+                          ),
                         ),
                         child: Text('😱', style: TextStyle(fontSize: 12.sp)),
                       ),
@@ -67,7 +70,9 @@ class SpecialOffersBanner extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w400,
-                      color: const Color(0xFF424242), // Darker grey for better readability matching design
+                      color: const Color(
+                        0xFF424242,
+                      ), // Darker grey for better readability matching design
                       height: 1.3,
                     ),
                   ),

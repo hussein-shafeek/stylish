@@ -71,29 +71,56 @@ class TrendingProductsSection extends StatelessWidget {
         SizedBox(height: 16.h),
         SizedBox(
           height: 260.h,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.only(left: 16.w),
-            children: const [
-              ProductCard(
-                imagePath: 'assets/images/image4.png',
-                title: 'IWC Schaffhausen',
-                description: '2021 Pilot\'s Watch "SIHH 2019" 44mm',
-                price: 650,
-                originalPrice: 1599,
-                discount: '60%Off',
-                rating: 4.5,
-                reviews: 56890,
+          child: Stack(
+            children: [
+              ListView(
+                scrollDirection: Axis.horizontal,
+                padding: EdgeInsets.only(left: 16.w),
+                children: const [
+                  ProductCard(
+                    imagePath: 'assets/images/image4.png',
+                    title: 'IWC Schaffhausen',
+                    description: '2021 Pilot\'s Watch "SIHH 2019" 44mm',
+                    price: 650,
+                    originalPrice: 1599,
+                    discount: '60%Off',
+                    rating: 4.5,
+                    reviews: 56890,
+                  ),
+                  ProductCard(
+                    imagePath: 'assets/images/image5.png',
+                    title: 'Labbin White Sneakers',
+                    description: 'For Men and Female',
+                    price: 650,
+                    originalPrice: 1250,
+                    discount: '70%Off',
+                    rating: 4.0,
+                    reviews: 344567,
+                  ),
+                ],
               ),
-              ProductCard(
-                imagePath: 'assets/images/image5.png',
-                title: 'Labbin White Sneakers',
-                description: 'For Men and Female',
-                price: 650,
-                originalPrice: 1250,
-                discount: '70%Off',
-                rating: 4.0,
-                reviews: 344567,
+              Positioned(
+                right: 16.w,
+                top: 60.h, // Centered vertically on the product image part (120.h)
+                child: Container(
+                  padding: EdgeInsets.all(8.w),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(0.9),
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.1),
+                        blurRadius: 4,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Icon(
+                    Icons.arrow_forward_ios,
+                    color: Colors.black,
+                    size: 14.w,
+                  ),
+                ),
               ),
             ],
           ),
