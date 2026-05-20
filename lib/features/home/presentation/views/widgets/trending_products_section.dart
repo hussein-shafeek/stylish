@@ -34,7 +34,11 @@ class TrendingProductsSection extends StatelessWidget {
                     SizedBox(height: 4.h),
                     Row(
                       children: [
-                        Icon(Icons.calendar_today, color: Colors.white, size: 14.w),
+                        Icon(
+                          Icons.calendar_today,
+                          color: Colors.white,
+                          size: 14.w,
+                        ),
                         SizedBox(width: 4.w),
                         Text(
                           'Last Date 29/02/22',
@@ -48,7 +52,10 @@ class TrendingProductsSection extends StatelessWidget {
                   ],
                 ),
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 6.h,
+                  ),
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.white),
                     borderRadius: BorderRadius.circular(4.r),
@@ -60,7 +67,11 @@ class TrendingProductsSection extends StatelessWidget {
                         style: TextStyle(color: Colors.white, fontSize: 12.sp),
                       ),
                       SizedBox(width: 4.w),
-                      Icon(Icons.arrow_forward, color: Colors.white, size: 14.w),
+                      Icon(
+                        Icons.arrow_forward,
+                        color: Colors.white,
+                        size: 14.w,
+                      ),
                     ],
                   ),
                 ),
@@ -106,11 +117,13 @@ class TrendingProductsSection extends StatelessWidget {
                   width: 36.w,
                   height: 36.h,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE5E9EF), // Light grey matching design
+                    color: const Color(
+                      0xFFE5E9EF,
+                    ), // Light grey matching design
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.1),
+                        color: Colors.black.withValues(alpha: 0.1),
                         blurRadius: 4,
                         offset: const Offset(0, 2),
                       ),
