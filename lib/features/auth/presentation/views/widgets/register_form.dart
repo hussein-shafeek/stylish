@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:stylish/core/utils/app_validators.dart';
 import 'package:stylish/core/widgets/custom_text_field.dart';
 import 'package:stylish/features/auth/presentation/views/widgets/register_agreement_text.dart';
 import 'package:stylish/features/auth/presentation/views/widgets/register_form_action.dart';
@@ -37,14 +38,9 @@ class _RegisterFormState extends State<RegisterForm> {
         children: [
           CustomTextField(
             controller: _emailController,
-            hintText: 'Username or Email',
+            hintText: 'Email',
             prefixIcon: const Icon(Icons.person),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Please enter username or email';
-              }
-              return null;
-            },
+            validator: AppValidators.validateEmail,
           ),
           SizedBox(height: 30.h),
           CustomTextField(
@@ -66,15 +62,7 @@ class _RegisterFormState extends State<RegisterForm> {
                 });
               },
             ),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Please enter your password';
-              }
-              if (value.length < 6) {
-                return 'Password must be at least 6 characters';
-              }
-              return null;
-            },
+            validator: AppValidators.validatePassword,
           ),
           SizedBox(height: 30.h),
           CustomTextField(
@@ -96,15 +84,10 @@ class _RegisterFormState extends State<RegisterForm> {
                 });
               },
             ),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Please confirm your password';
-              }
-              if (value != _passwordController.text) {
-                return 'Passwords do not match';
-              }
-              return null;
-            },
+            validator: (value) => AppValidators.validateConfirmPassword(
+              value,
+              _passwordController.text,
+            ),
           ),
           SizedBox(height: 19.h),
           const RegisterAgreementText(),

@@ -11,9 +11,9 @@ abstract class AppAssets {
   static const String onboardingDelivery =
       '${AppConstants.pathForImages}onboarding_delivery.png';
 
+  static const String errorView = '${AppConstants.pathForImages}error_view.png';
+
   // TODO: Add more assets as features are implemented
-  // static const String emptyCart = '${AppConstants.pathForImages}empty_cart.png';
-  // static const String noUser = '${AppConstants.pathForImages}no_user.png';
 
   // ─── SVG ───────────────────────────────────────────────────
   // TODO: Add SVG assets when needed

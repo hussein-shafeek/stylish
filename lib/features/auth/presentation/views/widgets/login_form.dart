@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:stylish/core/utils/app_colors.dart';
 import 'package:stylish/core/utils/app_styles.dart';
 import 'package:stylish/core/widgets/custom_text_field.dart';
+import 'package:stylish/core/utils/app_validators.dart';
 import 'package:stylish/features/auth/presentation/views/widgets/login_form_action.dart';
 
 class LoginForm extends StatefulWidget {
@@ -35,14 +36,9 @@ class _LoginFormState extends State<LoginForm> {
         children: [
           CustomTextField(
             controller: _emailController,
-            hintText: 'Username or Email',
+            hintText: 'Email',
             prefixIcon: const Icon(Icons.person),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Please enter username or email';
-              }
-              return null;
-            },
+            validator: AppValidators.validateEmail,
           ),
           SizedBox(height: 30.h),
           CustomTextField(
@@ -64,15 +60,7 @@ class _LoginFormState extends State<LoginForm> {
                 });
               },
             ),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Please enter your password';
-              }
-              if (value.length < 6) {
-                return 'Password must be at least 6 characters';
-              }
-              return null;
-            },
+            validator: AppValidators.validatePassword,
           ),
           SizedBox(height: 9.h),
           Align(

@@ -11,26 +11,25 @@ import 'package:stylish/features/auth/presentation/views/register_screen.dart';
 import 'package:stylish/features/auth/presentation/views/forgot_password_screen.dart';
 import 'package:stylish/features/get_started/presentation/views/get_started_view.dart';
 import 'package:stylish/features/home/presentation/views/home_screen.dart';
+import 'package:stylish/core/errors/custom_error_view_for_app_router.dart';
+import 'package:stylish/features/auth/presentation/view_models/login/login_cubit.dart';
+import 'package:stylish/features/auth/presentation/view_models/register/register_cubit.dart';
+import 'package:stylish/features/auth/data/repos/auth_repo.dart';
+import 'package:stylish/core/di/service_locator.dart';
 
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(
   debugLabel: 'root',
 );
 
+bool isLoggedIn = false;
+
 final GoRouter router = GoRouter(
   navigatorKey: rootNavigatorKey,
   initialLocation: CacheHelper.getBool(key: 'seen_onboarding') == true
-      ? Routes.loginView
+      ? (isLoggedIn ? Routes.homeView : Routes.loginView)
       : Routes.onboardingView,
-  errorBuilder: (context, state) {
-    return Scaffold(
-      body: Center(
-        child: Text(
-          'Page not found: ${state.error}',
-          style: const TextStyle(fontSize: 16),
-        ),
-      ),
-    );
-  },
+  errorBuilder: (context, state) =>
+      CustomErrorViewForAppRouter(path: state.uri.toString()),
   routes: [
     GoRoute(
       path: Routes.onboardingView,
@@ -49,7 +48,10 @@ final GoRouter router = GoRouter(
       pageBuilder: (context, state) {
         return PageFadeTransitionRouter(
           key: state.pageKey,
-          child: const LoginScreen(),
+          child: BlocProvider(
+            create: (context) => LoginCubit(getIt<AuthRepo>()),
+            child: const LoginScreen(),
+          ),
         );
       },
     ),
@@ -59,7 +61,10 @@ final GoRouter router = GoRouter(
       pageBuilder: (context, state) {
         return PageFadeTransitionRouter(
           key: state.pageKey,
-          child: const RegisterScreen(),
+          child: BlocProvider(
+            create: (context) => RegisterCubit(getIt<AuthRepo>()),
+            child: const RegisterScreen(),
+          ),
         );
       },
     ),

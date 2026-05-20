@@ -25,10 +25,10 @@ dependencies:
   equatable: ^2.0.7
   flutter_gen: ^5.14.1
 
-  # TODO: Uncomment when needed
-  # dio: ^5.9.2
-  # dartz: ^0.10.1
+  dio: ^5.9.2
+  dartz: ^0.10.1
   flutter_svg: ^2.0.17
+  pretty_dio_logger: ^1.4.0
 
 dev_dependencies:
   flutter_test:

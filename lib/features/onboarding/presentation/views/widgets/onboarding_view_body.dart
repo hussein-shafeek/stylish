@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:stylish/core/utils/app_colors.dart';
 import 'package:stylish/config/local/cache_helper.dart';
 import 'package:stylish/features/onboarding/data/models/onboarding_model.dart';
 import 'package:stylish/features/onboarding/presentation/view_models/onboarding_cubit.dart';

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:stylish/core/utils/app_colors.dart';
 import 'package:stylish/features/auth/presentation/views/widgets/forgot_password_form.dart';
 import 'package:stylish/features/auth/presentation/views/widgets/forgot_password_header.dart';
 
