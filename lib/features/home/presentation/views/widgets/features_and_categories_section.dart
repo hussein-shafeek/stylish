@@ -3,7 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class FeaturesAndCategoriesSection extends StatelessWidget {
-  const FeaturesAndCategoriesSection({super.key});
+  final VoidCallback? onSortPressed;
+  final VoidCallback? onFilterPressed;
+
+  const FeaturesAndCategoriesSection({
+    super.key,
+    this.onSortPressed,
+    this.onFilterPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,9 +32,9 @@ class FeaturesAndCategoriesSection extends StatelessWidget {
               ),
               Row(
                 children: [
-                  _buildActionButton('Sort', 'assets/icons/Sort.svg'),
+                  _buildActionButton('Sort', 'assets/icons/Sort.svg', onSortPressed),
                   SizedBox(width: 8.w),
-                  _buildActionButton('Filter', 'assets/icons/filter.svg'),
+                  _buildActionButton('Filter', 'assets/icons/filter.svg', onFilterPressed),
                 ],
               ),
             ],
@@ -52,32 +59,35 @@ class FeaturesAndCategoriesSection extends StatelessWidget {
     );
   }
 
-  Widget _buildActionButton(String label, String iconPath) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(4.r),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 4,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12.sp,
-              color: Colors.black,
+  Widget _buildActionButton(String label, String iconPath, VoidCallback? onPressed) {
+    return GestureDetector(
+      onTap: onPressed,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(4.r),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.05),
+              blurRadius: 4,
+              offset: const Offset(0, 2),
             ),
-          ),
-          SizedBox(width: 4.w),
-          SvgPicture.asset(iconPath, width: 12.w, height: 12.h),
-        ],
+          ],
+        ),
+        child: Row(
+          children: [
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 12.sp,
+                color: Colors.black,
+              ),
+            ),
+            SizedBox(width: 4.w),
+            SvgPicture.asset(iconPath, width: 12.w, height: 12.h),
+          ],
+        ),
       ),
     );
   }

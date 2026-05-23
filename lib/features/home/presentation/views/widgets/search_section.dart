@@ -3,7 +3,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class SearchSection extends StatelessWidget {
-  const SearchSection({super.key});
+  final ValueChanged<String>? onChanged;
+  final TextEditingController? controller;
+
+  const SearchSection({
+    super.key,
+    this.onChanged,
+    this.controller,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -15,13 +22,15 @@ class SearchSection extends StatelessWidget {
           borderRadius: BorderRadius.circular(8.r),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 10,
               offset: const Offset(0, 2),
             ),
           ],
         ),
         child: TextField(
+          controller: controller,
+          onChanged: onChanged,
           decoration: InputDecoration(
             hintText: 'Search any Product...',
             hintStyle: TextStyle(
