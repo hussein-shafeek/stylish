@@ -10,6 +10,7 @@ class ProductCard extends StatelessWidget {
   final String discount;
   final double rating;
   final int reviews;
+  final VoidCallback? onTap;
 
   const ProductCard({
     super.key,
@@ -21,11 +22,14 @@ class ProductCard extends StatelessWidget {
     required this.discount,
     required this.rating,
     required this.reviews,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
       width: 170.w,
       margin: EdgeInsets.only(right: 16.w),
       decoration: BoxDecoration(
@@ -137,6 +141,6 @@ class ProductCard extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }

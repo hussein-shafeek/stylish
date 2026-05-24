@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:stylish/features/home/presentation/views/widgets/product_card.dart';
+import 'package:stylish/features/shop/presentation/views/shop_screen.dart';
+import 'package:stylish/features/shop/data/models/product_details_model.dart';
 
 class TrendingProductsSection extends StatelessWidget {
   const TrendingProductsSection({super.key});
@@ -84,31 +86,65 @@ class TrendingProductsSection extends StatelessWidget {
           height: 260.h,
           child: Stack(
             children: [
-              ListView(
+              SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 padding: EdgeInsets.only(left: 16.w),
-                children: const [
-                  ProductCard(
-                    imagePath: 'assets/images/image4.png',
-                    title: 'IWC Schaffhausen',
-                    description: '2021 Pilot\'s Watch "SIHH 2019" 44mm',
-                    price: 650,
-                    originalPrice: 1599,
-                    discount: '60%Off',
-                    rating: 4.5,
-                    reviews: 56890,
-                  ),
-                  ProductCard(
-                    imagePath: 'assets/images/image5.png',
-                    title: 'Labbin White Sneakers',
-                    description: 'For Men and Female',
-                    price: 650,
-                    originalPrice: 1250,
-                    discount: '70%Off',
-                    rating: 4.0,
-                    reviews: 344567,
-                  ),
-                ],
+                child: Row(
+                  children: [
+                    ProductCard(
+                      imagePath: 'assets/images/image4.png',
+                      title: 'IWC Schaffhausen',
+                      description: '2021 Pilot\'s Watch "SIHH 2019" 44mm',
+                      price: 650,
+                      originalPrice: 1599,
+                      discount: '60%Off',
+                      rating: 4.5,
+                      reviews: 56890,
+                      onTap: () {
+                        final newProduct = ProductDetailsModel(
+                          id: 'tp1',
+                          title: 'IWC Schaffhausen',
+                          subtitle: 'Vision Alta Men\'s Shoes Size (All Colours)',
+                          description: '2021 Pilot\'s Watch "SIHH 2019" 44mm',
+                          price: 650,
+                          originalPrice: 1599,
+                          discountPercentage: '60% Off',
+                          rating: 4.5,
+                          reviewsCount: 56890,
+                          images: ['assets/images/image4.png', 'assets/images/image2.png'],
+                          availableSizes: ['6 UK', '7 UK', '8 UK'],
+                        );
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => ShopScreen(product: newProduct)));
+                      },
+                    ),
+                    ProductCard(
+                      imagePath: 'assets/images/image5.png',
+                      title: 'Labbin White Sneakers',
+                      description: 'For Men and Female',
+                      price: 650,
+                      originalPrice: 1250,
+                      discount: '70%Off',
+                      rating: 4.0,
+                      reviews: 344567,
+                      onTap: () {
+                        final newProduct = ProductDetailsModel(
+                          id: 'tp2',
+                          title: 'Labbin White Sneakers',
+                          subtitle: 'Vision Alta Men\'s Shoes Size (All Colours)',
+                          description: 'For Men and Female',
+                          price: 650,
+                          originalPrice: 1250,
+                          discountPercentage: '70% Off',
+                          rating: 4.0,
+                          reviewsCount: 344567,
+                          images: ['assets/images/image5.png', 'assets/images/image3.png'],
+                          availableSizes: ['6 UK', '7 UK', '8 UK'],
+                        );
+                        Navigator.push(context, MaterialPageRoute(builder: (_) => ShopScreen(product: newProduct)));
+                      },
+                    ),
+                  ],
+                ),
               ),
               Positioned(
                 right: 8.w,

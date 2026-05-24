@@ -31,7 +31,7 @@ class CustomBottomNavBar extends StatelessWidget {
         shape: const CircularNotchedRectangle(),
         notchMargin: 8.h,
         child: SizedBox(
-          height: 60.h,
+          height: 84.h,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
@@ -47,7 +47,12 @@ class CustomBottomNavBar extends StatelessWidget {
     );
   }
 
-  Widget _buildNavItem(int index, String iconPath, String label, BuildContext context) {
+  Widget _buildNavItem(
+    int index,
+    String iconPath,
+    String label,
+    BuildContext context,
+  ) {
     final isSelected = currentIndex == index;
     final color = isSelected ? const Color(0xFFF83758) : Colors.black;
 

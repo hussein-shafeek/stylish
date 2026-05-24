@@ -5,6 +5,9 @@ import 'wishlist_filter_bottom_sheet.dart';
 import 'wishlist_pagination_controller.dart';
 import 'wishlist_view_body_layout.dart';
 import 'wishlist_filter_helper.dart';
+import 'package:stylish/features/shop/presentation/views/shop_screen.dart';
+import 'package:stylish/features/shop/data/models/product_details_model.dart';
+
 class WishlistViewBodyContent extends StatefulWidget {
   const WishlistViewBodyContent({super.key});
   @override
@@ -39,7 +42,22 @@ class _WishlistViewBodyContentState extends State<WishlistViewBodyContent> {
       searchController: _searchController, onSearchChanged: (v) { _controller.searchQuery = v; _controller.reset(); }, totalCount: count,
       onSortPressed: _showSort, onFilterPressed: _showFilter, displayedProducts: _controller.displayedProducts, isLoadingMore: _controller.isLoading,
       scrollController: _scrollController, onLikeToggle: _controller.toggleLike,
-      onItemTap: (p) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Clicked ${p.title}'), duration: const Duration(seconds: 1))),
+      onItemTap: (p) {
+        final newProduct = ProductDetailsModel(
+          id: p.id,
+          title: p.title,
+          subtitle: 'Vision Alta Men\'s Shoes Size (All Colours)',
+          description: p.description,
+          price: p.price,
+          originalPrice: p.price + (p.price ~/ 2),
+          discountPercentage: '50% Off',
+          rating: p.rating,
+          reviewsCount: p.reviewsCount,
+          images: [p.imagePath, 'assets/images/image2.png', 'assets/images/image3.png'],
+          availableSizes: ['6 UK', '7 UK', '8 UK', '9 UK', '10 UK'],
+        );
+        Navigator.push(context, MaterialPageRoute(builder: (_) => ShopScreen(product: newProduct)));
+      },
     );
   }
 }

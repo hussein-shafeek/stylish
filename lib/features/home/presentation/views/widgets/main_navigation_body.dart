@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:stylish/features/home/presentation/views/widgets/home_view_body.dart';
 import 'package:stylish/features/wishlist/presentation/views/widgets/wishlist_view_body.dart';
+import 'package:stylish/features/shop/presentation/views/shop_screen.dart';
 
 class MainNavigationBody extends StatelessWidget {
   final int currentIndex;
@@ -13,12 +14,7 @@ class MainNavigationBody extends StatelessWidget {
   static const List<Widget> views = [
     HomeViewBody(),
     WishlistViewBody(),
-    Center(
-      child: Text(
-        'Cart Screen',
-        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-      ),
-    ),
+    ShopScreen(),
     Center(
       child: Text(
         'Search Screen',

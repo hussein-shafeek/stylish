@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:stylish/features/home/presentation/views/widgets/product_card.dart';
+import 'package:stylish/features/shop/presentation/views/shop_screen.dart';
+import 'package:stylish/features/shop/data/models/product_details_model.dart';
 
 class DealOfTheDaySection extends StatelessWidget {
   const DealOfTheDaySection({super.key});
@@ -76,7 +78,7 @@ class DealOfTheDaySection extends StatelessWidget {
               ListView(
                 scrollDirection: Axis.horizontal,
                 padding: EdgeInsets.only(left: 16.w),
-                children: const [
+                children: [
                   ProductCard(
                     imagePath: 'assets/images/image1.png',
                     title: 'Women Printed Kurta',
@@ -86,6 +88,22 @@ class DealOfTheDaySection extends StatelessWidget {
                     discount: '40%Off',
                     rating: 4.5,
                     reviews: 56890,
+                    onTap: () {
+                      final newProduct = ProductDetailsModel(
+                        id: 'Women Printed Kurta',
+                        title: 'Women Printed Kurta',
+                        subtitle: 'Vision Alta Men\'s Shoes Size (All Colours)',
+                        description: 'Neque porro quisquam est qui dolorem ipsum quia',
+                        price: 1500,
+                        originalPrice: 2499,
+                        discountPercentage: '40%Off',
+                        rating: 4.5,
+                        reviewsCount: 56890,
+                        images: ['assets/images/image1.png', 'assets/images/image2.png', 'assets/images/image3.png'],
+                        availableSizes: ['S', 'M', 'L', 'XL'],
+                      );
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => ShopScreen(product: newProduct)));
+                    },
                   ),
                   ProductCard(
                     imagePath: 'assets/images/image2.png',
@@ -96,6 +114,22 @@ class DealOfTheDaySection extends StatelessWidget {
                     discount: '50%Off',
                     rating: 4.0,
                     reviews: 344567,
+                    onTap: () {
+                      final newProduct = ProductDetailsModel(
+                        id: 'HRX by Hrithik Roshan',
+                        title: 'HRX by Hrithik Roshan',
+                        subtitle: 'Vision Alta Men\'s Shoes Size (All Colours)',
+                        description: 'Neque porro quisquam est qui dolorem ipsum quia',
+                        price: 2499,
+                        originalPrice: 4999,
+                        discountPercentage: '50%Off',
+                        rating: 4.0,
+                        reviewsCount: 344567,
+                        images: ['assets/images/image2.png', 'assets/images/image3.png', 'assets/images/image4.png'],
+                        availableSizes: ['S', 'M', 'L', 'XL'],
+                      );
+                      Navigator.push(context, MaterialPageRoute(builder: (_) => ShopScreen(product: newProduct)));
+                    },
                   ),
                 ],
               ),
