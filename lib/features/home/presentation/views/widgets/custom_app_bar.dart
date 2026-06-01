@@ -1,9 +1,13 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:stylish/core/utils/profile_image_notifier.dart';
 
 class CustomAppBar extends StatelessWidget {
-  const CustomAppBar({super.key});
+  final VoidCallback? onProfileTap;
+
+  const CustomAppBar({super.key, this.onProfileTap});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +23,7 @@ class CustomAppBar extends StatelessWidget {
               color: Color(0xFFF2F2F2),
             ),
             child: SvgPicture.asset(
-              'assets/icons/Component.svg', // Assuming this is the menu icon based on names
+              'assets/icons/Component.svg',
               width: 24.w,
               height: 24.h,
             ),
@@ -28,13 +32,23 @@ class CustomAppBar extends StatelessWidget {
             'assets/images/logo_home.png',
             height: 32.h,
             fit: BoxFit.contain,
-            errorBuilder: (context, error, stackTrace) => 
-              Image.asset('assets/images/stylish_logo.png', height: 32.h),
+            errorBuilder: (context, error, stackTrace) =>
+                Image.asset('assets/images/stylish_logo.png', height: 32.h),
           ),
-          CircleAvatar(
-            radius: 20.r,
-            backgroundImage: const AssetImage('assets/images/user_photo.png'), // Based on git status
-            backgroundColor: Colors.grey[200],
+          GestureDetector(
+            onTap: onProfileTap,
+            child: ValueListenableBuilder<String?>(
+              valueListenable: profileImageNotifier,
+              builder: (context, imagePath, _) {
+                return CircleAvatar(
+                  radius: 20.r,
+                  backgroundColor: Colors.grey[200],
+                  backgroundImage: imagePath != null
+                      ? FileImage(File(imagePath)) as ImageProvider
+                      : const AssetImage('assets/images/user_photo.png'),
+                );
+              },
+            ),
           ),
         ],
       ),

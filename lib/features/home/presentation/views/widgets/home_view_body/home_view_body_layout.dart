@@ -14,6 +14,7 @@ class HomeViewBodyLayout extends StatelessWidget {
   final bool hasActiveFilters;
   final List<Map<String, dynamic>> filteredProducts;
   final VoidCallback onReset;
+  final VoidCallback? onProfileTap;
 
   const HomeViewBodyLayout({
     super.key,
@@ -24,6 +25,7 @@ class HomeViewBodyLayout extends StatelessWidget {
     required this.hasActiveFilters,
     required this.filteredProducts,
     required this.onReset,
+    this.onProfileTap,
   });
 
   @override
@@ -33,7 +35,7 @@ class HomeViewBodyLayout extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(height: 16.h),
-          const CustomAppBar(),
+          CustomAppBar(onProfileTap: onProfileTap),
           SizedBox(height: 16.h),
           SearchSection(controller: searchController, onChanged: onSearchChanged),
           SizedBox(height: 16.h),

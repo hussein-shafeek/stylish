@@ -6,7 +6,8 @@ import 'package:stylish/features/home/data/mock_home_products.dart';
 import 'product_filter_helper.dart';
 import 'home_view_body_layout.dart';
 class HomeViewBodyContent extends StatefulWidget {
-  const HomeViewBodyContent({super.key});
+  final VoidCallback? onProfileTap;
+  const HomeViewBodyContent({super.key, this.onProfileTap});
   @override
   State<HomeViewBodyContent> createState() => _HomeViewBodyContentState();
 }
@@ -40,6 +41,7 @@ class _HomeViewBodyContentState extends State<HomeViewBodyContent> {
       onSearchChanged: (v) => setState(() => _searchQuery = v),
       onSortPressed: _showSort, onFilterPressed: _showFilter,
       hasActiveFilters: hasActive, onReset: _reset,
+      onProfileTap: widget.onProfileTap,
       filteredProducts: filterAndSortProducts(
         products: mockHomeProducts, searchQuery: _searchQuery, sortOption: _sortOption, selectedPriceRange: _selectedPrice, selectedMinRating: _selectedRating,
       ),

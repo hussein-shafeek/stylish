@@ -16,7 +16,12 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(child: MainNavigationBody(currentIndex: _currentIndex)),
+      body: SafeArea(
+        child: MainNavigationBody(
+          currentIndex: _currentIndex,
+          onProfileTap: () => setState(() => _currentIndex = 4),
+        ),
+      ),
       bottomNavigationBar: CustomBottomNavBar(
         currentIndex: _currentIndex,
         onTap: (index) {
