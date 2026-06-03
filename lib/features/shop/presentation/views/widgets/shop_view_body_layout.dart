@@ -40,7 +40,7 @@ class ShopViewBodyLayout extends StatelessWidget {
           SizedBox(height: 16.h),
           ProductInfoSection(product: product),
           SizedBox(height: 16.h),
-          const ProductActionButtons(),
+          ProductActionButtons(product: product, selectedSize: selectedSize),
           SizedBox(height: 16.h),
           const DeliveryBanner(),
           SizedBox(height: 16.h),

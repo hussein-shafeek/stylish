@@ -12,7 +12,10 @@ class Routes {
   static const String homeView = '/home';
   // static const String productDetailsView = '/product_details';
   // static const String cartView = '/cart';
-  // static const String checkoutView = '/checkout';
+  static const String shoppingBagView = '/shopping_bag';
+  static const String mapAddressPickerView = '/mapAddressPickerView';
+  static const String checkoutDeliveryView = '/checkout_delivery';
+  static const String checkoutPaymentView = '/checkout_payment';
   // static const String profileView = '/profile';
   // static const String searchView = '/search';
   // static const String categoryView = '/category';

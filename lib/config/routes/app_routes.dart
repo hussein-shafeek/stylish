@@ -16,6 +16,10 @@ import 'package:stylish/features/auth/presentation/view_models/login/login_cubit
 import 'package:stylish/features/auth/presentation/view_models/register/register_cubit.dart';
 import 'package:stylish/features/auth/data/repos/auth_repo.dart';
 import 'package:stylish/core/di/service_locator.dart';
+import 'package:stylish/features/checkout/presentation/views/map_address_picker_view.dart';
+import 'package:stylish/features/checkout/presentation/views/shopping_bag_view.dart';
+import 'package:stylish/features/checkout/presentation/views/checkout_delivery_view.dart';
+import 'package:stylish/features/checkout/presentation/views/checkout_payment_view.dart';
 
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(
   debugLabel: 'root',
@@ -100,6 +104,40 @@ final GoRouter router = GoRouter(
           child: const HomeScreen(),
         );
       },
+    ),
+    GoRoute(
+      path: Routes.shoppingBagView,
+      name: 'shopping_bag',
+      pageBuilder: (context, state) {
+        return PageFadeTransitionRouter(
+          key: state.pageKey,
+          child: const ShoppingBagView(),
+        );
+      },
+    ),
+    GoRoute(
+      path: Routes.checkoutDeliveryView,
+      name: 'checkout_delivery',
+      pageBuilder: (context, state) {
+        return PageFadeTransitionRouter(
+          key: state.pageKey,
+          child: const CheckoutDeliveryView(),
+        );
+      },
+    ),
+    GoRoute(
+      path: Routes.checkoutPaymentView,
+      name: 'checkout_payment',
+      pageBuilder: (context, state) {
+        return PageFadeTransitionRouter(
+          key: state.pageKey,
+          child: const CheckoutPaymentView(),
+        );
+      },
+    ),
+    GoRoute(
+      path: Routes.mapAddressPickerView,
+      builder: (context, state) => const MapAddressPickerView(),
     ),
   ],
 );

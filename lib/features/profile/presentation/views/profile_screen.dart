@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import 'package:stylish/config/routes/routes.dart';
 import 'package:stylish/features/profile/presentation/views/widgets/profile_view_body.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -16,8 +18,10 @@ class ProfileScreen extends StatelessWidget {
         leading: IconButton(
           icon: Icon(Icons.arrow_back_ios_new, color: Colors.black, size: 20.w),
           onPressed: () {
-            if (Navigator.canPop(context)) {
-              Navigator.pop(context);
+            if (context.canPop()) {
+              context.pop();
+            } else {
+              context.go(Routes.homeView);
             }
           },
         ),
