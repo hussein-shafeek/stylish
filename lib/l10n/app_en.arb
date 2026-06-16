@@ -1,0 +1,17 @@
+{
+  "@@locale": "en",
+  "appName": "Stylish",
+  "skip": "Skip",
+  "next": "Next",
+  "prev": "Prev",
+  "getStarted": "Get Started",
+  "onboardingTitle1": "Choose Products",
+  "onboardingTitle2": "Make Payment",
+  "onboardingTitle3": "Get Your Order",
+  "onboardingDesc1": "A product is the item offered for sale. A product can be a service or an item. It can be physical or in virtual or cyber form.",
+  "onboardingDesc2": "There are many payment methods available. You can choose the payment method that suits you best.",
+  "onboardingDesc3": "Business or commerce an activity of buying and selling, especially on a large scale. Your order will be delivered to your door.",
+  "pageNotFound": "Page Not Found",
+  "pageNotFoundDescription": "The page you are looking for might have been removed or is temporarily unavailable.",
+  "goBack": "Go Back"
+}
